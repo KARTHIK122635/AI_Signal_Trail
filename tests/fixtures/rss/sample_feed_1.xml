@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>TechWire Daily</title>
+    <link>https://techwire.example.com</link>
+    <description>Technology, AI, startups, and infrastructure news.</description>
+    <item>
+      <title>VectorScale raises $25 million in Series B funding</title>
+      <link>https://techwire.example.com/news/vectorscale-series-b?utm_source=rss&amp;utm_medium=feed#top</link>
+      <pubDate>Wed, 09 Dec 2026 09:00:00 +0000</pubDate>
+      <author>Sarah Chen</author>
+      <description><![CDATA[<p>VectorScale announced a $25 million Series B round led by Sequoia Capital to expand its distributed AI inference engine.</p>]]></description>
+      <content:encoded><![CDATA[
+        <nav class="navbar"><a href="/">Home</a><a href="/pricing">Pricing</a></nav>
+        <script>console.log("tracking");</script>
+        <div class="advertisement">Sponsored: Try CloudPromo today!</div>
+        <article>
+          <p>VectorScale announced today that it has raised $25 million in Series B funding led by Sequoia Capital, with participation from existing seed backers.</p>
+          <p>The San Francisco startup plans to double its systems engineering team and expand multi-region GPU orchestration for enterprise AI workloads.</p>
+        </article>
+        <footer>Copyright TechWire 2026</footer>
+      ]]></content:encoded>
+    </item>
+    <item>
+      <title>VectorScale hires Dr. Elena Vance as Chief Technology Officer</title>
+      <link>https://techwire.example.com/news/vectorscale-cto-hire?utm_campaign=leadership</link>
+      <pubDate>Wed, 09 Dec 2026 11:00:00 +0000</pubDate>
+      <description><![CDATA[<p>VectorScale appointed former distributed systems researcher Dr. Elena Vance as its new CTO to lead kernel architecture.</p>]]></description>
+    </item>
+    <item>
+      <title>CloudMesh experiences 45-minute API outage across US-East</title>
+      <link>https://techwire.example.com/news/cloudmesh-outage</link>
+      <pubDate>Tue, 08 Dec 2026 18:30:00 +0000</pubDate>
+      <description><![CDATA[<p>CloudMesh suffered a 45-minute control-plane outage affecting deployment pipelines in the US-East region before engineers rolled back a routing config change.</p>]]></description>
+    </item>
+    <item>
+      <title>StealthOps launches open-source Kubernetes security scanner</title>
+      <link>https://techwire.example.com/news/stealthops-scanner</link>
+      <description><![CDATA[<p>StealthOps released an Apache-2.0 licensed container policy scanner targeting misconfigured cluster RBAC permissions.</p>]]></description>
+    </item>
+  </channel>
+</rss>

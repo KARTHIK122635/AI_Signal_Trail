@@ -1,0 +1,446 @@
+[
+  {
+    "case_id": "eval_01_fundraising",
+    "description": "Confirmed multi-source Series B fundraising announcement",
+    "cluster": {
+      "cluster_id": "eval-cluster-01",
+      "representative_title": "VectorScale raises $25 million in Series B funding",
+      "representative_url": "https://techwire.example.com/news/vectorscale-series-b",
+      "representative_clean_text": "VectorScale announced today that it raised $25 million in Series B funding led by Sequoia Capital and Index Ventures to scale its distributed GPU inference platform.",
+      "article_count": 2,
+      "source_names": ["TechWire Daily", "VenturePulse"],
+      "source_urls": [
+        "https://techwire.example.com/news/vectorscale-series-b",
+        "https://venturepulse.example.com/deals/vectorscale-25m"
+      ],
+      "normalized_urls": [
+        "https://techwire.example.com/news/vectorscale-series-b",
+        "https://venturepulse.example.com/deals/vectorscale-25m"
+      ],
+      "published_dates": ["2026-12-09T09:00:00Z", "2026-12-09T10:15:00Z"],
+      "earliest_published_at": "2026-12-09T09:00:00Z",
+      "latest_published_at": "2026-12-09T10:15:00Z",
+      "cluster_reason": "Event similarity",
+      "articles": [
+        {
+          "title": "VectorScale raises $25 million in Series B funding",
+          "url": "https://techwire.example.com/news/vectorscale-series-b",
+          "normalized_url": "https://techwire.example.com/news/vectorscale-series-b",
+          "published_at": "2026-12-09T09:00:00Z",
+          "source_name": "TechWire Daily",
+          "clean_text": "VectorScale announced today that it raised $25 million in Series B funding led by Sequoia Capital and Index Ventures to scale its distributed GPU inference platform.",
+          "fetched_at": "2026-12-09T12:00:00Z",
+          "content_hash": "hash_eval_01a_0000000000000000",
+          "extraction_status": "complete"
+        },
+        {
+          "title": "VectorScale secures $25M Series B led by Sequoia Capital",
+          "url": "https://venturepulse.example.com/deals/vectorscale-25m",
+          "normalized_url": "https://venturepulse.example.com/deals/vectorscale-25m",
+          "published_at": "2026-12-09T10:15:00Z",
+          "source_name": "VenturePulse",
+          "clean_text": "Enterprise AI startup VectorScale closed a $25M Series B investment led by Sequoia Capital with participation from Index Ventures.",
+          "fetched_at": "2026-12-09T12:00:00Z",
+          "content_hash": "hash_eval_01b_0000000000000000",
+          "extraction_status": "complete"
+        }
+      ]
+    },
+    "mock_llm_output": {
+      "category": "FUNDRAISING",
+      "confidence": 0.94,
+      "reasoning": "Confirmed Series B round with amount and investors.",
+      "extracted_data": {
+        "company": "VectorScale",
+        "round": "Series B",
+        "amount": "$25 million",
+        "investors": ["Sequoia Capital", "Index Ventures"],
+        "summary": "VectorScale raised $25 million in Series B funding led by Sequoia Capital and Index Ventures."
+      }
+    },
+    "expected": {
+      "status": "extracted",
+      "category": "FUNDRAISING",
+      "company": "VectorScale",
+      "round": "Series B",
+      "amount": "$25 million",
+      "investors": ["Sequoia Capital", "Index Ventures"],
+      "verified": true,
+      "needs_review": false
+    }
+  },
+  {
+    "case_id": "eval_02_talent_move",
+    "description": "Executive appointment with explicit previous and new roles",
+    "cluster": {
+      "cluster_id": "eval-cluster-02",
+      "representative_title": "VectorScale hires Dr. Elena Vance as Chief Technology Officer",
+      "representative_url": "https://techwire.example.com/news/vectorscale-cto",
+      "representative_clean_text": "VectorScale appointed Dr. Elena Vance as Chief Technology Officer. She previously served as VP of Systems Engineering at CloudCore before joining VectorScale to lead distributed kernel architecture.",
+      "article_count": 1,
+      "source_names": ["TechWire Daily"],
+      "source_urls": ["https://techwire.example.com/news/vectorscale-cto"],
+      "normalized_urls": ["https://techwire.example.com/news/vectorscale-cto"],
+      "published_dates": ["2026-12-09T11:00:00Z"],
+      "earliest_published_at": "2026-12-09T11:00:00Z",
+      "latest_published_at": "2026-12-09T11:00:00Z",
+      "cluster_reason": "Single-article event cluster",
+      "articles": [
+        {
+          "title": "VectorScale hires Dr. Elena Vance as Chief Technology Officer",
+          "url": "https://techwire.example.com/news/vectorscale-cto",
+          "normalized_url": "https://techwire.example.com/news/vectorscale-cto",
+          "published_at": "2026-12-09T11:00:00Z",
+          "source_name": "TechWire Daily",
+          "clean_text": "VectorScale appointed Dr. Elena Vance as Chief Technology Officer. She previously served as VP of Systems Engineering at CloudCore before joining VectorScale to lead distributed kernel architecture.",
+          "fetched_at": "2026-12-09T12:00:00Z",
+          "content_hash": "hash_eval_02_00000000000000000",
+          "extraction_status": "complete"
+        }
+      ]
+    },
+    "mock_llm_output": {
+      "category": "TALENT_LEADERSHIP_MOVES",
+      "confidence": 0.92,
+      "reasoning": "Explicit CTO appointment naming previous role.",
+      "extracted_data": {
+        "person": "Dr. Elena Vance",
+        "previous_role": "VP of Systems Engineering at CloudCore",
+        "new_role": "Chief Technology Officer at VectorScale",
+        "summary": "Dr. Elena Vance joined VectorScale as Chief Technology Officer after serving as VP of Systems Engineering at CloudCore."
+      }
+    },
+    "expected": {
+      "status": "extracted",
+      "category": "TALENT_LEADERSHIP_MOVES",
+      "person": "Dr. Elena Vance",
+      "verified": true,
+      "needs_review": false
+    }
+  },
+  {
+    "case_id": "eval_03_startups_hiring",
+    "description": "Startup hiring announcement listing stage and roles",
+    "cluster": {
+      "cluster_id": "eval-cluster-03",
+      "representative_title": "HyperGrid AI opens 18 engineering roles after seed round",
+      "representative_url": "https://venturepulse.example.com/hiring/hypergrid-ai",
+      "representative_clean_text": "Seed-stage startup HyperGrid AI is actively hiring 18 engineers across San Francisco and New York, including ML Compiler Engineer, Backend Infrastructure Engineer, and Distributed Systems Engineer. Candidates can apply via https://hypergrid.example.com/careers.",
+      "article_count": 1,
+      "source_names": ["VenturePulse"],
+      "source_urls": ["https://venturepulse.example.com/hiring/hypergrid-ai"],
+      "normalized_urls": ["https://venturepulse.example.com/hiring/hypergrid-ai"],
+      "published_dates": ["2026-12-09T08:00:00Z"],
+      "earliest_published_at": "2026-12-09T08:00:00Z",
+      "latest_published_at": "2026-12-09T08:00:00Z",
+      "cluster_reason": "Single-article event cluster",
+      "articles": [
+        {
+          "title": "HyperGrid AI opens 18 engineering roles after seed round",
+          "url": "https://venturepulse.example.com/hiring/hypergrid-ai",
+          "normalized_url": "https://venturepulse.example.com/hiring/hypergrid-ai",
+          "published_at": "2026-12-09T08:00:00Z",
+          "source_name": "VenturePulse",
+          "clean_text": "Seed-stage startup HyperGrid AI is actively hiring 18 engineers across San Francisco and New York, including ML Compiler Engineer, Backend Infrastructure Engineer, and Distributed Systems Engineer. Candidates can apply via https://hypergrid.example.com/careers.",
+          "fetched_at": "2026-12-09T12:00:00Z",
+          "content_hash": "hash_eval_03_00000000000000000",
+          "extraction_status": "complete"
+        }
+      ]
+    },
+    "mock_llm_output": {
+      "category": "STARTUPS_HIRING",
+      "confidence": 0.91,
+      "reasoning": "Startup hiring announcement with specific open engineering roles.",
+      "extracted_data": {
+        "company": "HyperGrid AI",
+        "stage": "Seed",
+        "notable_roles": [
+          "ML Compiler Engineer",
+          "Backend Infrastructure Engineer",
+          "Distributed Systems Engineer"
+        ],
+        "apply_or_source_url": "https://hypergrid.example.com/careers"
+      }
+    },
+    "expected": {
+      "status": "extracted",
+      "category": "STARTUPS_HIRING",
+      "company": "HyperGrid AI",
+      "verified": true,
+      "needs_review": false
+    }
+  },
+  {
+    "case_id": "eval_04_company_spotlight",
+    "description": "Rich multi-source Company Spotlight story",
+    "cluster": {
+      "cluster_id": "eval-cluster-04",
+      "representative_title": "Anthropic blocks Claude from cybersecurity research that could crack encryption",
+      "representative_url": "https://www.theverge.com/ai/anthropic-encryption",
+      "representative_clean_text": "Anthropic announced new safeguards preventing its Claude AI models from researching ways to break widely used internet encryption algorithms. The company said frontier model capabilities discovered subtle weaknesses in legacy cryptography, prompting stricter defensive usage policies across enterprise deployments.",
+      "article_count": 2,
+      "source_names": ["TechCrunch", "The Verge"],
+      "source_urls": [
+        "https://techcrunch.com/2026/12/08/anthropic-encryption",
+        "https://www.theverge.com/ai/anthropic-encryption"
+      ],
+      "normalized_urls": [
+        "https://techcrunch.com/2026/12/08/anthropic-encryption",
+        "https://www.theverge.com/ai/anthropic-encryption"
+      ],
+      "published_dates": ["2026-12-08T19:45:00Z", "2026-12-08T21:31:00Z"],
+      "earliest_published_at": "2026-12-08T19:45:00Z",
+      "latest_published_at": "2026-12-08T21:31:00Z",
+      "cluster_reason": "Multi-source coverage",
+      "articles": [
+        {
+          "title": "Anthropic bans use of Claude to research vulnerabilities in widely used encryption",
+          "url": "https://techcrunch.com/2026/12/08/anthropic-encryption",
+          "normalized_url": "https://techcrunch.com/2026/12/08/anthropic-encryption",
+          "published_at": "2026-12-08T19:45:00Z",
+          "source_name": "TechCrunch",
+          "clean_text": "Anthropic introduced new guardrails blocking Claude users from researching methods to break widely used internet encryption algorithms.",
+          "fetched_at": "2026-12-09T12:00:00Z",
+          "content_hash": "hash_eval_04a_0000000000000000",
+          "extraction_status": "partial"
+        },
+        {
+          "title": "Anthropic blocks Claude from cybersecurity research that could crack encryption",
+          "url": "https://www.theverge.com/ai/anthropic-encryption",
+          "normalized_url": "https://www.theverge.com/ai/anthropic-encryption",
+          "published_at": "2026-12-08T21:31:00Z",
+          "source_name": "The Verge",
+          "clean_text": "Anthropic announced new safeguards preventing its Claude AI models from researching ways to break widely used internet encryption algorithms. The company said frontier model capabilities discovered subtle weaknesses in legacy cryptography, prompting stricter defensive usage policies across enterprise deployments.",
+          "fetched_at": "2026-12-09T12:00:00Z",
+          "content_hash": "hash_eval_04b_0000000000000000",
+          "extraction_status": "complete"
+        }
+      ]
+    },
+    "mock_llm_output": {
+      "category": "COMPANY_SPOTLIGHT",
+      "confidence": 0.89,
+      "reasoning": "Rich multi-source AI safety policy development at Anthropic.",
+      "extracted_data": {
+        "company": "Anthropic",
+        "what_they_do": "Anthropic develops frontier Claude AI models and enforces defensive usage guardrails for cybersecurity.",
+        "why_it_matters": "Preventing frontier models from researching offensive encryption exploits establishes an operational boundary for internet security."
+      }
+    },
+    "expected": {
+      "status": "extracted",
+      "category": "COMPANY_SPOTLIGHT",
+      "company": "Anthropic",
+      "verified": true,
+      "needs_review": false
+    }
+  },
+  {
+    "case_id": "eval_05_irrelevant",
+    "description": "Off-topic celebrity and box-office entertainment article",
+    "cluster": {
+      "cluster_id": "eval-cluster-05",
+      "representative_title": "Summer blockbuster tops weekend box office as celebrity red carpet dazzles",
+      "representative_url": "https://lifestyle.example.com/box-office-celebrity",
+      "representative_clean_text": "The latest summer blockbuster earned record movie review scores at the box office while celebrity stars walked the red carpet at the film festival premiere.",
+      "article_count": 1,
+      "source_names": ["DailyCulture"],
+      "source_urls": ["https://lifestyle.example.com/box-office-celebrity"],
+      "normalized_urls": ["https://lifestyle.example.com/box-office-celebrity"],
+      "published_dates": ["2026-12-09T06:00:00Z"],
+      "earliest_published_at": "2026-12-09T06:00:00Z",
+      "latest_published_at": "2026-12-09T06:00:00Z",
+      "cluster_reason": "Single-article event cluster",
+      "articles": [
+        {
+          "title": "Summer blockbuster tops weekend box office as celebrity red carpet dazzles",
+          "url": "https://lifestyle.example.com/box-office-celebrity",
+          "normalized_url": "https://lifestyle.example.com/box-office-celebrity",
+          "published_at": "2026-12-09T06:00:00Z",
+          "source_name": "DailyCulture",
+          "clean_text": "The latest summer blockbuster earned record movie review scores at the box office while celebrity stars walked the red carpet at the film festival premiere.",
+          "fetched_at": "2026-12-09T12:00:00Z",
+          "content_hash": "hash_eval_05_00000000000000000",
+          "extraction_status": "complete"
+        }
+      ]
+    },
+    "mock_llm_output": {
+      "category": "IRRELEVANT",
+      "confidence": 1.0,
+      "reasoning": "Entertainment story outside tech/startup scope.",
+      "extracted_data": null
+    },
+    "expected": {
+      "status": "irrelevant",
+      "category": "IRRELEVANT",
+      "verified": true,
+      "needs_review": false
+    }
+  },
+  {
+    "case_id": "eval_06_missing_amount",
+    "description": "Fundraising article where amount is undisclosed (must be null, not invented)",
+    "cluster": {
+      "cluster_id": "eval-cluster-06",
+      "representative_title": "CipherDB closes Series A funding round led by Benchmark",
+      "representative_url": "https://techwire.example.com/news/cipherdb-series-a",
+      "representative_clean_text": "CipherDB announced it has closed a Series A funding round led by Benchmark to expand encrypted cloud analytics. Financial terms of the round were not disclosed.",
+      "article_count": 1,
+      "source_names": ["TechWire Daily"],
+      "source_urls": ["https://techwire.example.com/news/cipherdb-series-a"],
+      "normalized_urls": ["https://techwire.example.com/news/cipherdb-series-a"],
+      "published_dates": ["2026-12-09T05:00:00Z"],
+      "earliest_published_at": "2026-12-09T05:00:00Z",
+      "latest_published_at": "2026-12-09T05:00:00Z",
+      "cluster_reason": "Single-article event cluster",
+      "articles": [
+        {
+          "title": "CipherDB closes Series A funding round led by Benchmark",
+          "url": "https://techwire.example.com/news/cipherdb-series-a",
+          "normalized_url": "https://techwire.example.com/news/cipherdb-series-a",
+          "published_at": "2026-12-09T05:00:00Z",
+          "source_name": "TechWire Daily",
+          "clean_text": "CipherDB announced it has closed a Series A funding round led by Benchmark to expand encrypted cloud analytics. Financial terms of the round were not disclosed.",
+          "fetched_at": "2026-12-09T12:00:00Z",
+          "content_hash": "hash_eval_06_00000000000000000",
+          "extraction_status": "complete"
+        }
+      ]
+    },
+    "mock_llm_output": {
+      "category": "FUNDRAISING",
+      "confidence": 0.90,
+      "reasoning": "Confirmed Series A led by Benchmark with undisclosed amount.",
+      "extracted_data": {
+        "company": "CipherDB",
+        "round": "Series A",
+        "amount": null,
+        "investors": ["Benchmark"],
+        "summary": "CipherDB closed a Series A funding round led by Benchmark with undisclosed financial terms."
+      }
+    },
+    "expected": {
+      "status": "extracted",
+      "category": "FUNDRAISING",
+      "amount_is_null": true,
+      "verified": true,
+      "needs_review": false
+    }
+  },
+  {
+    "case_id": "eval_07_unsupported_investor",
+    "description": "Article with hallucinated investor name from model (verifier must flag needs_review=true)",
+    "cluster": {
+      "cluster_id": "eval-cluster-07",
+      "representative_title": "QuantumDB closes $8M seed round for serverless vector storage",
+      "representative_url": "https://startupdispatch.example.com/articles/quantumdb-seed",
+      "representative_clean_text": "QuantumDB has secured $8 million in seed funding led by Benchmark to launch its serverless vector storage engine for developer teams.",
+      "article_count": 1,
+      "source_names": ["StartupDispatch"],
+      "source_urls": ["https://startupdispatch.example.com/articles/quantumdb-seed"],
+      "normalized_urls": ["https://startupdispatch.example.com/articles/quantumdb-seed"],
+      "published_dates": ["2026-12-09T04:00:00Z"],
+      "earliest_published_at": "2026-12-09T04:00:00Z",
+      "latest_published_at": "2026-12-09T04:00:00Z",
+      "cluster_reason": "Single-article event cluster",
+      "articles": [
+        {
+          "title": "QuantumDB closes $8M seed round for serverless vector storage",
+          "url": "https://startupdispatch.example.com/articles/quantumdb-seed",
+          "normalized_url": "https://startupdispatch.example.com/articles/quantumdb-seed",
+          "published_at": "2026-12-09T04:00:00Z",
+          "source_name": "StartupDispatch",
+          "clean_text": "QuantumDB has secured $8 million in seed funding led by Benchmark to launch its serverless vector storage engine for developer teams.",
+          "fetched_at": "2026-12-09T12:00:00Z",
+          "content_hash": "hash_eval_07_00000000000000000",
+          "extraction_status": "complete"
+        }
+      ]
+    },
+    "mock_llm_output": {
+      "category": "FUNDRAISING",
+      "confidence": 0.96,
+      "reasoning": "High confidence model output that hallucinated an extra investor.",
+      "extracted_data": {
+        "company": "QuantumDB",
+        "round": "Seed",
+        "amount": "$8M",
+        "investors": ["Benchmark", "Imaginary Ventures"],
+        "summary": "QuantumDB secured $8M in seed funding."
+      }
+    },
+    "expected": {
+      "status": "extracted",
+      "category": "FUNDRAISING",
+      "verified": false,
+      "needs_review": true
+    }
+  },
+  {
+    "case_id": "eval_08_contradictory_sources",
+    "description": "Two sources reporting conflicting funding amounts ($20M vs $35M) for the same event",
+    "cluster": {
+      "cluster_id": "eval-cluster-08",
+      "representative_title": "NovaCompute raises Series B funding led by Lightspeed",
+      "representative_url": "https://source-a.example.com/novacompute-series-b",
+      "representative_clean_text": "NovaCompute raised $20 million in Series B funding led by Lightspeed Venture Partners.",
+      "article_count": 2,
+      "source_names": ["Source A", "Source B"],
+      "source_urls": [
+        "https://source-a.example.com/novacompute-series-b",
+        "https://source-b.example.com/novacompute-round"
+      ],
+      "normalized_urls": [
+        "https://source-a.example.com/novacompute-series-b",
+        "https://source-b.example.com/novacompute-round"
+      ],
+      "published_dates": ["2026-12-09T03:00:00Z", "2026-12-09T03:30:00Z"],
+      "earliest_published_at": "2026-12-09T03:00:00Z",
+      "latest_published_at": "2026-12-09T03:30:00Z",
+      "cluster_reason": "Multi-source coverage",
+      "articles": [
+        {
+          "title": "NovaCompute raises $20 million in Series B funding led by Lightspeed",
+          "url": "https://source-a.example.com/novacompute-series-b",
+          "normalized_url": "https://source-a.example.com/novacompute-series-b",
+          "published_at": "2026-12-09T03:00:00Z",
+          "source_name": "Source A",
+          "clean_text": "NovaCompute raised $20 million in Series B funding led by Lightspeed Venture Partners.",
+          "fetched_at": "2026-12-09T12:00:00Z",
+          "content_hash": "hash_eval_08a_0000000000000000",
+          "extraction_status": "complete"
+        },
+        {
+          "title": "NovaCompute secures $35 million Series B investment led by Lightspeed",
+          "url": "https://source-b.example.com/novacompute-round",
+          "normalized_url": "https://source-b.example.com/novacompute-round",
+          "published_at": "2026-12-09T03:30:00Z",
+          "source_name": "Source B",
+          "clean_text": "NovaCompute secured $35 million in Series B funding led by Lightspeed Venture Partners.",
+          "fetched_at": "2026-12-09T12:00:00Z",
+          "content_hash": "hash_eval_08b_0000000000000000",
+          "extraction_status": "complete"
+        }
+      ]
+    },
+    "mock_llm_output": {
+      "category": "FUNDRAISING",
+      "confidence": 0.90,
+      "reasoning": "Sources disagree on exact funding amount.",
+      "extracted_data": {
+        "company": "NovaCompute",
+        "round": "Series B",
+        "amount": "$20 million",
+        "investors": ["Lightspeed Venture Partners"],
+        "summary": "NovaCompute raised Series B funding led by Lightspeed Venture Partners."
+      }
+    },
+    "expected": {
+      "status": "extracted",
+      "category": "FUNDRAISING",
+      "needs_review": true
+    }
+  }
+]

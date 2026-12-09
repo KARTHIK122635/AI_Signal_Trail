@@ -1,0 +1,101 @@
+# Phase 1 News Sources Configuration
+# At least 2 RSS/Atom feeds and 1 HTML news/blog page covering
+# technology, AI, startups, funding, and hiring.
+
+sources:
+  - name: "TechCrunch"
+    url: "https://techcrunch.com/feed/"
+    type: "rss"
+    enabled: true
+    timeout: 15.0
+    max_items: 15
+    category: "tech_startups"
+
+  - name: "Crunchbase News"
+    url: "https://news.crunchbase.com/feed/"
+    type: "rss"
+    enabled: true
+    timeout: 15.0
+    max_items: 10
+    category: "startup_funding"
+
+  - name: "The Verge"
+    url: "https://www.theverge.com/rss/index.xml"
+    type: "atom"
+    enabled: true
+    timeout: 15.0
+    max_items: 10
+    category: "technology"
+
+  - name: "Anthropic News"
+    url: "https://www.anthropic.com/news"
+    type: "html"
+    enabled: true
+    timeout: 15.0
+    max_items: 6
+    category: "ai_announcements"
+    selectors:
+      article_link_selectors:
+        - "main a[href^='/news/'], main a[href^='/research/'], main a[href^='/claude']"
+      title_selectors:
+        - "article h1"
+        - "main h1"
+        - "h1"
+      content_selectors:
+        - "article"
+        - "main"
+      date_selectors:
+        - "time[datetime]"
+        - "time"
+        - "meta[property='article:published_time']"
+      exclude_selectors:
+        - "nav"
+        - "header"
+        - "footer"
+        - "aside"
+        - "[class*='nav']"
+        - "[class*='footer']"
+        - "[class*='cookie']"
+      follow_links: true
+      allowed_url_patterns:
+        - "/news/"
+        - "/research/"
+        - "/claude"
+      excluded_url_patterns:
+        - "/news$"
+        - "/research$"
+        - "/news/(?:announcements|security|features|policy|product|economic)$"
+        - "/research/team/"
+
+  - name: "Y Combinator Blog"
+    url: "https://www.ycombinator.com/blog"
+    type: "html"
+    enabled: true
+    timeout: 15.0
+    max_items: 6
+    category: "startups_hiring"
+    selectors:
+      article_link_selectors:
+        - "a[href^='/blog/']"
+      title_selectors:
+        - "article h1"
+        - "h1"
+      content_selectors:
+        - "article .prose"
+        - "article"
+        - "main"
+      date_selectors:
+        - "time[datetime]"
+        - "time"
+        - "article p"
+      exclude_selectors:
+        - "nav"
+        - "header"
+        - "footer"
+        - "aside"
+      follow_links: true
+      allowed_url_patterns:
+        - "/blog/"
+      excluded_url_patterns:
+        - "/blog/tag/"
+        - "/blog$"

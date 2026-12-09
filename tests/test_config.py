@@ -1,0 +1,98 @@
+"""Tests for centralized configuration, Qwen placeholder safety, and YAML source loading."""
+
+from __future__ import annotations
+
+import logging
+from pathlib import Path
+
+import pytest
+
+from app.core.config import PROJECT_ROOT, Settings, get_settings, load_sources_config
+from app.core.exceptions import ConfigurationError
+from app.core.logging import setup_logging
+
+
+def test_environment_configuration_loads_correctly(tmp_path: Path) -> None:
+    env_file = tmp_path / ".env"
+    env_file.write_text(
+        "\n".join(
+            [
+                'APP_NAME="Test Intelligence"',
+                'APP_VERSION="0.2.0"',
+                'APP_ENV="testing"',
+                "DEBUG=true",
+                f'DATABASE_URL="sqlite:///{tmp_path.as_posix()}/test.db"',
+                'LOG_LEVEL="DEBUG"',
+                f'LOG_FILE="{(tmp_path / "test.log").as_posix()}"',
+                "HTTP_TIMEOUT=20.5",
+                "MAX_RETRIES=3",
+                'LLM_PROVIDER="qwen"',
+                "LLM_MOCK_MODE=true",
+            ]
+        ),
+        encoding="utf-8",
+    )
+
+    settings = get_settings(env_file=env_file)
+    assert settings.APP_NAME == "Test Intelligence"
+    assert settings.APP_VERSION == "0.2.0"
+    assert settings.APP_ENV == "testing"
+    assert settings.DEBUG is True
+    assert settings.LOG_LEVEL == "DEBUG"
+    assert settings.HTTP_TIMEOUT == 20.5
+    assert settings.MAX_RETRIES == 3
+    assert settings.LLM_PROVIDER == "qwen"
+    assert settings.LLM_MOCK_MODE is True
+
+
+def test_missing_qwen_credentials_do_not_prevent_startup_and_secrets_never_logged(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    for var in ("QWEN_API_KEY", "QWEN_BASE_URL", "QWEN_MODEL"):
+        monkeypatch.delenv(var, raising=False)
+
+    settings = Settings(_env_file=None)
+    assert settings.QWEN_API_KEY is None
+    assert settings.QWEN_BASE_URL is None
+    assert settings.QWEN_MODEL is None
+    assert settings.has_qwen_api_key is False
+
+    # Verify secret redaction when a key is provided
+    secret_val = "sk-qwen-super-secret-value-999"
+    monkeypatch.setenv("QWEN_API_KEY", secret_val)
+    secret_settings = Settings(_env_file=None)
+    assert secret_settings.has_qwen_api_key is True
+    assert secret_val not in str(secret_settings.safe_summary())
+
+    log_path = tmp_path / "redaction.log"
+    logger = setup_logging(
+        log_level="INFO",
+        log_file=log_path,
+        secrets=secret_settings.get_secret_values(),
+    )
+    logger.info("Starting with key=%s and config=%s", secret_val, secret_settings.safe_summary())
+    for handler in logging.getLogger().handlers:
+        handler.flush()
+
+    log_text = log_path.read_text(encoding="utf-8")
+    assert secret_val not in log_text
+    assert "***REDACTED***" in log_text
+
+
+def test_yaml_source_configuration_loads_correctly() -> None:
+    sources = load_sources_config(PROJECT_ROOT / "config" / "sources.yaml")
+    assert len(sources) >= 3
+    types = {src.type for src in sources if src.enabled}
+    assert "html" in types
+    assert "rss" in types or "atom" in types
+    rss_atom_count = sum(1 for src in sources if src.enabled and src.type in {"rss", "atom"})
+    html_count = sum(1 for src in sources if src.enabled and src.type == "html")
+    assert rss_atom_count >= 2
+    assert html_count >= 1
+
+
+def test_invalid_yaml_source_configuration_raises_error(tmp_path: Path) -> None:
+    bad_yaml = tmp_path / "bad_sources.yaml"
+    bad_yaml.write_text("sources:\n  - name: Bad\n    url: not-a-url\n    type: rss\n", encoding="utf-8")
+    with pytest.raises(ConfigurationError):
+        load_sources_config(bad_yaml)

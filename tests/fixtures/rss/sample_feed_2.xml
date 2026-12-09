@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>VenturePulse Atom Feed</title>
+  <link href="https://venturepulse.example.com/atom.xml" rel="self"/>
+  <updated>2026-12-09T12:30:00Z</updated>
+  <id>urn:uuid:venturepulse-feed-01</id>
+
+  <entry>
+    <title>VectorScale raises $25 million in Series B funding</title>
+    <link href="https://techwire.example.com/news/vectorscale-series-b/?fbclid=IwAR999&amp;utm_source=venturepulse" rel="alternate"/>
+    <id>urn:uuid:vp-entry-1</id>
+    <updated>2026-12-09T09:05:00Z</updated>
+    <summary type="html">&lt;p&gt;VectorScale announced today that it has raised $25 million in Series B funding led by Sequoia Capital, with participation from existing seed backers.&lt;/p&gt;</summary>
+  </entry>
+
+  <entry>
+    <title>VectorScale secures $25M investment led by Sequoia Capital</title>
+    <link href="https://venturepulse.example.com/deals/vectorscale-25m-investment?utm_source=atom" rel="alternate"/>
+    <id>urn:uuid:vp-entry-2</id>
+    <published>2026-12-09T10:15:00Z</published>
+    <content type="html">&lt;p&gt;Enterprise AI infrastructure startup VectorScale closed a $25M Series B investment led by Sequoia Capital to scale its GPU scheduling platform and hire systems engineers.&lt;/p&gt;</content>
+  </entry>
+
+  <entry>
+    <title>HyperGrid AI opens 18 engineering roles after seed round</title>
+    <link href="https://venturepulse.example.com/hiring/hypergrid-ai-roles?gclid=xyz123" rel="alternate"/>
+    <id>urn:uuid:vp-entry-3</id>
+    <published>2026-12-09T07:30:00-05:00</published>
+    <summary type="text">HyperGrid AI is recruiting 18 backend, ML compiler, and platform engineers across San Francisco and New York.</summary>
+  </entry>
+</feed>
