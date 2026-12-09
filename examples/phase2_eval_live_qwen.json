@@ -1,0 +1,223 @@
+{
+  "basic_prompt_test": {
+    "model": "qwen3:8b",
+    "duration_ms": 7584.0,
+    "parsed_json": {
+      "status": "ready",
+      "model_family": "qwen3"
+    }
+  },
+  "eval_elapsed_seconds": 22.27,
+  "eval_summary": {
+    "run_id": "extract-20261209T183310Z-3bedc6f4",
+    "started_at": "2026-12-09T18:33:10.219250Z",
+    "completed_at": "2026-12-09T18:33:32.490067Z",
+    "model_name": "qwen3:8b",
+    "mock_mode": false,
+    "total_clusters_available": 8,
+    "clusters_processed": 8,
+    "clusters_skipped_cached": 0,
+    "irrelevant_clusters_filtered": 1,
+    "extracted_count": 7,
+    "failed_count": 0,
+    "verified_count": 7,
+    "needs_review_count": 1,
+    "category_counts": {
+      "FUNDRAISING": 4,
+      "COMPANY_SPOTLIGHT": 1,
+      "TALENT_LEADERSHIP_MOVES": 1,
+      "STARTUPS_HIRING": 1,
+      "IRRELEVANT": 1
+    }
+  },
+  "eval_results": [
+    {
+      "story_cluster_id": "eval-cluster-01",
+      "status": "extracted",
+      "category": "FUNDRAISING",
+      "confidence": 1.0,
+      "verified": true,
+      "needs_review": false,
+      "review_reasons": [],
+      "unsupported_facts": [],
+      "verification_warnings": [],
+      "source_urls": [
+        "https://techwire.example.com/news/vectorscale-series-b",
+        "https://venturepulse.example.com/deals/vectorscale-25m"
+      ],
+      "rank_score": 91.0,
+      "extracted_data": {
+        "company": "VectorScale",
+        "round": "Series B",
+        "amount": "$25 million",
+        "investors": [
+          "Sequoia Capital",
+          "Index Ventures"
+        ],
+        "summary": "VectorScale raised $25 million in Series B funding led by Sequoia Capital and Index Ventures to scale its distributed GPU inference platform."
+      }
+    },
+    {
+      "story_cluster_id": "eval-cluster-04",
+      "status": "extracted",
+      "category": "COMPANY_SPOTLIGHT",
+      "confidence": 0.95,
+      "verified": true,
+      "needs_review": false,
+      "review_reasons": [],
+      "unsupported_facts": [],
+      "verification_warnings": [],
+      "source_urls": [
+        "https://techcrunch.com/2026/12/08/anthropic-encryption",
+        "https://www.theverge.com/ai/anthropic-encryption"
+      ],
+      "rank_score": 85.0,
+      "extracted_data": {
+        "company": "Anthropic",
+        "what_they_do": "Develop AI models like Claude and implement safeguards to prevent their use in researching vulnerabilities in widely used internet encryption algorithms.",
+        "why_it_matters": "Anthropic's actions highlight the potential risks of AI in cybersecurity and the importance of defensive measures to protect internet encryption, which is critical for global digital security."
+      }
+    },
+    {
+      "story_cluster_id": "eval-cluster-07",
+      "status": "extracted",
+      "category": "FUNDRAISING",
+      "confidence": 1.0,
+      "verified": true,
+      "needs_review": false,
+      "review_reasons": [],
+      "unsupported_facts": [],
+      "verification_warnings": [],
+      "source_urls": [
+        "https://startupdispatch.example.com/articles/quantumdb-seed"
+      ],
+      "rank_score": 82.0,
+      "extracted_data": {
+        "company": "QuantumDB",
+        "round": "seed",
+        "amount": "$8M",
+        "investors": [
+          "Benchmark"
+        ],
+        "summary": "QuantumDB has secured $8 million in seed funding led by Benchmark to launch its serverless vector storage engine for developer teams."
+      }
+    },
+    {
+      "story_cluster_id": "eval-cluster-02",
+      "status": "extracted",
+      "category": "TALENT_LEADERSHIP_MOVES",
+      "confidence": 1.0,
+      "verified": true,
+      "needs_review": false,
+      "review_reasons": [],
+      "unsupported_facts": [],
+      "verification_warnings": [],
+      "source_urls": [
+        "https://techwire.example.com/news/vectorscale-cto"
+      ],
+      "rank_score": 80.0,
+      "extracted_data": {
+        "person": "Dr. Elena Vance",
+        "previous_role": "VP of Systems Engineering at CloudCore",
+        "new_role": "Chief Technology Officer",
+        "summary": "VectorScale appointed Dr. Elena Vance as Chief Technology Officer. She previously served as VP of Systems Engineering at CloudCore before joining VectorScale to lead distributed kernel architecture."
+      }
+    },
+    {
+      "story_cluster_id": "eval-cluster-03",
+      "status": "extracted",
+      "category": "STARTUPS_HIRING",
+      "confidence": 1.0,
+      "verified": true,
+      "needs_review": false,
+      "review_reasons": [],
+      "unsupported_facts": [],
+      "verification_warnings": [],
+      "source_urls": [
+        "https://venturepulse.example.com/hiring/hypergrid-ai"
+      ],
+      "rank_score": 78.0,
+      "extracted_data": {
+        "company": "HyperGrid AI",
+        "stage": "seed-stage",
+        "notable_roles": [
+          "ML Compiler Engineer",
+          "Backend Infrastructure Engineer",
+          "Distributed Systems Engineer"
+        ],
+        "apply_or_source_url": "https://hypergrid.example.com/careers"
+      }
+    },
+    {
+      "story_cluster_id": "eval-cluster-06",
+      "status": "extracted",
+      "category": "FUNDRAISING",
+      "confidence": 1.0,
+      "verified": true,
+      "needs_review": false,
+      "review_reasons": [],
+      "unsupported_facts": [],
+      "verification_warnings": [],
+      "source_urls": [
+        "https://techwire.example.com/news/cipherdb-series-a"
+      ],
+      "rank_score": 78.0,
+      "extracted_data": {
+        "company": "CipherDB",
+        "round": "Series A",
+        "amount": null,
+        "investors": [
+          "Benchmark"
+        ],
+        "summary": "CipherDB announced it has closed a Series A funding round led by Benchmark to expand encrypted cloud analytics."
+      }
+    },
+    {
+      "story_cluster_id": "eval-cluster-08",
+      "status": "extracted",
+      "category": "FUNDRAISING",
+      "confidence": 0.95,
+      "verified": true,
+      "needs_review": true,
+      "review_reasons": [
+        "Multiple distinct funding amounts mentioned alongside 'NovaCompute': [('20', 'million'), ('35', 'million')]"
+      ],
+      "unsupported_facts": [],
+      "verification_warnings": [
+        "Multiple distinct funding amounts mentioned alongside 'NovaCompute': [('20', 'million'), ('35', 'million')]"
+      ],
+      "source_urls": [
+        "https://source-a.example.com/novacompute-series-b",
+        "https://source-b.example.com/novacompute-round"
+      ],
+      "rank_score": 69.0,
+      "extracted_data": {
+        "company": "NovaCompute",
+        "round": "Series B",
+        "amount": null,
+        "investors": [
+          "Lightspeed Venture Partners"
+        ],
+        "summary": "NovaCompute raised Series B funding led by Lightspeed Venture Partners."
+      }
+    },
+    {
+      "story_cluster_id": "eval-cluster-05",
+      "status": "irrelevant",
+      "category": "IRRELEVANT",
+      "confidence": 1.0,
+      "verified": true,
+      "needs_review": false,
+      "review_reasons": [
+        "Off-topic entertainment/lifestyle/sports signals detected (['red carpet', 'movie review', 'celebrity', 'film festival']) without core technology, startup, funding, or hiring relevance"
+      ],
+      "unsupported_facts": [],
+      "verification_warnings": [],
+      "source_urls": [
+        "https://lifestyle.example.com/box-office-celebrity"
+      ],
+      "rank_score": 0.0,
+      "extracted_data": null
+    }
+  ]
+}
