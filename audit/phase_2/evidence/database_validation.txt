@@ -1,0 +1,37 @@
+{
+  "database_url": "sqlite:///./data/news_intelligence.db",
+  "tables": [
+    "articles",
+    "extraction_runs",
+    "ingestion_runs",
+    "story_clusters",
+    "story_extractions"
+  ],
+  "row_counts": {
+    "articles": 47,
+    "story_clusters": 45,
+    "story_extractions": 25,
+    "ingestion_runs": 1,
+    "extraction_runs": 3
+  },
+  "latest_extraction_run": {
+    "run_id": "extract-20261209T183332Z-60a419db",
+    "started_at": "2026-12-09T18:33:32.576175Z",
+    "completed_at": "2026-12-09T18:34:41.729340Z",
+    "model_name": "qwen3:8b",
+    "mock_mode": false,
+    "total_clusters_available": 25,
+    "clusters_processed": 25,
+    "clusters_skipped_cached": 0,
+    "irrelevant_clusters_filtered": 12,
+    "extracted_count": 13,
+    "failed_count": 0,
+    "verified_count": 11,
+    "needs_review_count": 7,
+    "category_counts": {
+      "COMPANY_SPOTLIGHT": 8,
+      "FUNDRAISING": 5,
+      "IRRELEVANT": 12
+    }
+  }
+}

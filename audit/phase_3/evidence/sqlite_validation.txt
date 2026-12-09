@@ -1,0 +1,18 @@
+{
+  "tables": [
+    "articles",
+    "editions",
+    "extraction_runs",
+    "ingestion_runs",
+    "story_clusters",
+    "story_extractions"
+  ],
+  "counts": {
+    "articles": 47,
+    "story_clusters": 45,
+    "story_extractions": 25,
+    "editions": 2
+  },
+  "latest_edition_id": "edition-2026-12-09-002",
+  "edition_1_preserved": "edition-2026-12-09-001"
+}

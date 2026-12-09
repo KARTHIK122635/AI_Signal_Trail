@@ -1,0 +1,57 @@
+{
+  "GET /": {
+    "status_code": 200,
+    "body": {
+      "app_name": "AI News Intelligence Platform",
+      "version": "0.1.0",
+      "environment": "development",
+      "phase": "phase-3-digest-generation",
+      "status": "running",
+      "docs_url": "/docs"
+    }
+  },
+  "GET /health": {
+    "status_code": 200,
+    "body": {
+      "status": "healthy",
+      "database_status": "healthy",
+      "database_connected": true,
+      "version": "0.1.0",
+      "app_name": "AI News Intelligence Platform"
+    }
+  },
+  "GET /docs": {
+    "status_code": 200
+  },
+  "POST /editions/generate": {
+    "status_code": 200,
+    "body": {
+      "status": "success",
+      "message": "Edition generated successfully",
+      "edition_id": "edition-2026-12-09-002",
+      "total_stories": 11,
+      "section_counts": {
+        "fundraising": 3,
+        "talent_leadership_moves": 0,
+        "startups_hiring": 0,
+        "company_spotlight": 8
+      },
+      "generated_at": "2026-12-09T18:52:20.461394Z"
+    }
+  },
+  "GET /editions/latest": {
+    "status_code": 200,
+    "edition_id": "edition-2026-12-09-002",
+    "total_stories": 11
+  },
+  "GET /editions/edition-2026-12-09-002": {
+    "status_code": 200,
+    "edition_id": "edition-2026-12-09-002"
+  },
+  "GET /editions/edition-does-not-exist-999": {
+    "status_code": 404,
+    "body": {
+      "detail": "Edition 'edition-does-not-exist-999' was not found."
+    }
+  }
+}

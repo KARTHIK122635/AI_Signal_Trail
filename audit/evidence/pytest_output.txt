@@ -1,0 +1,57 @@
+============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\karth\OneDrive\Desktop\tech news\ai-news-intelligence\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: c:\Users\karth\OneDrive\Desktop\tech news\ai-news-intelligence
+configfile: pytest.ini
+plugins: anyio-4.16.0, asyncio-1.5.0, respx-0.23.1
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collecting ... collected 40 items
+
+tests/test_api.py::test_root_and_health_endpoints_return_healthy_status PASSED [  2%]
+tests/test_api.py::test_health_endpoint_reports_unhealthy_when_database_fails PASSED [  5%]
+tests/test_clustering.py::test_related_articles_form_one_cluster_and_preserve_all_source_urls PASSED [  7%]
+tests/test_clustering.py::test_clustering_is_deterministic_across_input_orderings PASSED [ 10%]
+tests/test_clustering.py::test_case_a_same_company_same_topic_different_events_remain_separate PASSED [ 12%]
+tests/test_clustering.py::test_case_b_same_company_separate_product_announcements_remain_separate PASSED [ 15%]
+tests/test_clustering.py::test_case_c_same_company_separate_funding_rounds_remain_separate PASSED [ 17%]
+tests/test_clustering.py::test_case_d_same_company_separate_leadership_announcements_remain_separate PASSED [ 20%]
+tests/test_clustering.py::test_case_e_same_event_different_headlines_cluster_and_preserve_all_urls PASSED [ 22%]
+tests/test_clustering.py::test_case_f_related_developments_remain_separate_clusters PASSED [ 25%]
+tests/test_clustering.py::test_separate_milestones_of_broader_event_remain_separate_clusters PASSED [ 27%]
+tests/test_clustering.py::test_separate_announcements_in_same_subject_area_remain_separate_clusters PASSED [ 30%]
+tests/test_config.py::test_environment_configuration_loads_correctly PASSED [ 32%]
+tests/test_config.py::test_missing_qwen_credentials_do_not_prevent_startup_and_secrets_never_logged PASSED [ 35%]
+tests/test_config.py::test_yaml_source_configuration_loads_correctly PASSED [ 37%]
+tests/test_config.py::test_invalid_yaml_source_configuration_raises_error PASSED [ 40%]
+tests/test_database.py::test_database_initializes_saves_and_prevents_duplicate_inserts PASSED [ 42%]
+tests/test_database.py::test_offline_end_to_end_pipeline_with_fixtures PASSED [ 45%]
+tests/test_database.py::test_pipeline_rejects_invalid_items_without_dropping_valid_articles PASSED [ 47%]
+tests/test_deduplicator.py::test_identifies_identical_and_tracking_variant_urls_as_duplicates PASSED [ 50%]
+tests/test_deduplicator.py::test_identifies_near_duplicate_cross_domain_reprint PASSED [ 52%]
+tests/test_deduplicator.py::test_same_company_different_events_remain_separate PASSED [ 55%]
+tests/test_deduplicator.py::test_version_round_and_leadership_conflicts_prevent_false_dedup PASSED [ 57%]
+tests/test_deduplicator.py::test_ipo_milestones_and_cryptography_announcements_not_deduplicated PASSED [ 60%]
+tests/test_html_connector.py::test_html_connector_extracts_articles_and_excludes_nav_and_ads PASSED [ 62%]
+tests/test_html_connector.py::test_html_connector_handles_malformed_html_gracefully PASSED [ 65%]
+tests/test_html_connector.py::test_html_connector_reports_unparseable_empty_page PASSED [ 67%]
+tests/test_html_connector.py::test_html_connector_prefers_full_content_and_marks_partial_and_fallback PASSED [ 70%]
+tests/test_rss_connector.py::test_rss_feed_parsing PASSED                [ 72%]
+tests/test_rss_connector.py::test_atom_feed_parsing PASSED               [ 75%]
+tests/test_rss_connector.py::test_missing_feed_fields_handled_gracefully PASSED [ 77%]
+tests/test_rss_connector.py::test_invalid_feed_response_raises_connector_error PASSED [ 80%]
+tests/test_rss_connector.py::test_http_error_and_source_isolation PASSED [ 82%]
+tests/test_rss_connector.py::test_network_timeout_raises_connector_error PASSED [ 85%]
+tests/test_text_cleaner.py::test_clean_article_text_strips_tags_scripts_styles_nav_and_ads PASSED [ 87%]
+tests/test_text_cleaner.py::test_clean_article_text_falls_back_gracefully_without_fabrication PASSED [ 90%]
+tests/test_text_cleaner.py::test_text_cleaner_marks_title_only_content_as_fallback_not_complete PASSED [ 92%]
+tests/test_url_normalizer.py::test_removes_utm_and_tracking_parameters PASSED [ 95%]
+tests/test_url_normalizer.py::test_preserves_meaningful_query_parameters_and_sorts_consistently PASSED [ 97%]
+tests/test_url_normalizer.py::test_root_slash_preserved_and_invalid_url_rejected PASSED [100%]
+
+============================== warnings summary ===============================
+.venv\Lib\site-packages\fastapi\testclient.py:1
+  C:\Users\karth\OneDrive\Desktop\tech news\ai-news-intelligence\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================= 40 passed, 1 warning in 12.86s ========================

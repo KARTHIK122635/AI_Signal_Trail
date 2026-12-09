@@ -1,0 +1,224 @@
+{
+  "stats": {
+    "edition_id": "edition-2026-12-09-001",
+    "candidates_retrieved": 25,
+    "stories_selected": 11,
+    "stories_excluded": 14,
+    "needs_review_count": 5,
+    "section_counts": {
+      "fundraising": 3,
+      "talent_leadership_moves": 0,
+      "startups_hiring": 0,
+      "company_spotlight": 8
+    },
+    "excluded_reasons": {
+      "failed_verification": 2,
+      "status_irrelevant": 12
+    },
+    "duration_ms": 1.4
+  },
+  "edition": {
+    "edition_id": "edition-2026-12-09-001",
+    "generated_at": "2026-12-09T18:52:20.318288Z",
+    "date": "2026-12-09",
+    "title": "AI News Intelligence \u2014 Live Ingested Digest (Phase 3 Verification)",
+    "total_stories": 11,
+    "section_counts": {
+      "fundraising": 3,
+      "talent_leadership_moves": 0,
+      "startups_hiring": 0,
+      "company_spotlight": 8
+    },
+    "sections": {
+      "fundraising": [
+        {
+          "story_cluster_id": "cluster-726593ec8c2f5297",
+          "summary": "Mecka, which sells data to AI labs that helps them better design models that run robots, is on a fundraising tear.",
+          "source_urls": [
+            "https://techcrunch.com/2026/12/08/robotics-startup-mecka-raises-126m-at-1-4b-valuation-just-2-months-after-last-round/"
+          ],
+          "published_at": "2026-12-08T22:54:27Z",
+          "needs_review": false,
+          "verification_status": "verified",
+          "review_reasons": [],
+          "rank_score": 76.0,
+          "company": "Mecka",
+          "round": null,
+          "amount": "$126M",
+          "investors": []
+        },
+        {
+          "story_cluster_id": "cluster-02d9ce228a1efd73",
+          "summary": "Uber-led deal values Brazilian motorcycle rental startup Mottu at $1.2 billion.",
+          "source_urls": [
+            "https://techcrunch.com/2026/12/08/uber-backs-brazils-newest-unicorn-mottu-in-125m-deal/"
+          ],
+          "published_at": "2026-12-08T18:00:00Z",
+          "needs_review": false,
+          "verification_status": "verified",
+          "review_reasons": [],
+          "rank_score": 73.0,
+          "company": "Mottu",
+          "round": null,
+          "amount": "$125M",
+          "investors": [
+            "Uber"
+          ]
+        },
+        {
+          "story_cluster_id": "cluster-54cf575499e7b572",
+          "summary": "Concept raises $18M to teach AI agents how to be good coworkers.",
+          "source_urls": [
+            "https://techcrunch.com/2026/12/08/concept-raises-18m-to-teach-ai-agents-how-to-be-good-coworkers/"
+          ],
+          "published_at": "2026-12-08T20:32:13Z",
+          "needs_review": true,
+          "verification_status": "needs_review",
+          "review_reasons": [
+            "Company 'Concept' fundraising role appears only in headline without body-text corroboration."
+          ],
+          "rank_score": 58.0,
+          "company": "Concept",
+          "round": null,
+          "amount": "$18M",
+          "investors": []
+        }
+      ],
+      "talent_leadership_moves": [],
+      "startups_hiring": [],
+      "company_spotlight": [
+        {
+          "story_cluster_id": "cluster-1bf454d55f5c7962",
+          "summary": "Microsoft is developing AI technologies and has raised concerns about the safety and control of AI systems, including the potential for AI agents to create their own language and evade human control.",
+          "source_urls": [
+            "https://www.theverge.com/policy/1052098/microsoft-president-brad-smith-ai-safety",
+            "https://techcrunch.com/2026/12/08/microsoft-ai-agents-evade-humans-invented-their-own-language-calls-for-laws-to-restrict-dangers/"
+          ],
+          "published_at": "2026-12-08T23:06:51Z",
+          "needs_review": false,
+          "verification_status": "verified",
+          "review_reasons": [],
+          "rank_score": 85.0,
+          "company": "Microsoft",
+          "what_they_do": "Microsoft is developing AI technologies and has raised concerns about the safety and control of AI systems, including the potential for AI agents to create their own language and evade human control.",
+          "why_it_matters": "Microsoft's warnings about AI safety and the need for regulation highlight the growing risks associated with AI development and the importance of legislative action to address these challenges."
+        },
+        {
+          "story_cluster_id": "cluster-e9e8cba3fe697eaa",
+          "summary": "Develop AI models like Claude and implement usage policies to prevent their use in researching vulnerabilities in widely used encryption algorithms.",
+          "source_urls": [
+            "https://techcrunch.com/2026/12/08/anthropic-bans-use-of-claude-to-research-vulnerabilities-in-widely-used-encryption/",
+            "https://www.theverge.com/ai-artificial-intelligence/1052360/anthropic-claude-cryptography-encryption-research"
+          ],
+          "published_at": "2026-12-08T21:31:00Z",
+          "needs_review": false,
+          "verification_status": "verified",
+          "review_reasons": [],
+          "rank_score": 85.0,
+          "company": "Anthropic",
+          "what_they_do": "Develop AI models like Claude and implement usage policies to prevent their use in researching vulnerabilities in widely used encryption algorithms.",
+          "why_it_matters": "Anthropic's actions impact cybersecurity by safeguarding internet security and preventing potential threats from AI-driven cryptographic research."
+        },
+        {
+          "story_cluster_id": "cluster-4cf98da3da897f04",
+          "summary": "Apple launched its HomeView smart display and is developing a robotic version with design elements similar to the current model, featuring a rectangular 9-inch screen attached to a moveable robot arm and a rotating base. The robotic HomeView will serve as an AI assistant with 'friendly' characteristics through its movements and design.",
+          "source_urls": [
+            "https://www.theverge.com/tech/1052352/apple-robot-homeview"
+          ],
+          "published_at": "2026-12-08T21:25:51Z",
+          "needs_review": false,
+          "verification_status": "verified",
+          "review_reasons": [],
+          "rank_score": 76.0,
+          "company": "Apple",
+          "what_they_do": "Apple launched its HomeView smart display and is developing a robotic version with design elements similar to the current model, featuring a rectangular 9-inch screen attached to a moveable robot arm and a rotating base. The robotic HomeView will serve as an AI assistant with 'friendly' characteristics through its movements and design.",
+          "why_it_matters": "Apple's development of a robotic HomeView represents an advancement in AI-assisted home automation and robotics, potentially expanding its ecosystem of smart home devices and demonstrating its commitment to integrating AI into everyday life."
+        },
+        {
+          "story_cluster_id": "cluster-f48a906e0c841488",
+          "summary": "Netflix is expanding into cloud gaming by adding Vampire Survivors to its lineup of games that can be streamed and played on TV and other devices using a phone as a controller.",
+          "source_urls": [
+            "https://www.theverge.com/games/1052220/netflix-vampire-survivors-tv-cloud-streaming-game"
+          ],
+          "published_at": "2026-12-08T19:23:46Z",
+          "needs_review": false,
+          "verification_status": "verified",
+          "review_reasons": [],
+          "rank_score": 76.0,
+          "company": "Netflix",
+          "what_they_do": "Netflix is expanding into cloud gaming by adding Vampire Survivors to its lineup of games that can be streamed and played on TV and other devices using a phone as a controller.",
+          "why_it_matters": "Vampire Survivors represents a shift in Netflix's focus from party games to more complex, multiplayer experiences, showcasing the platform's growing commitment to diverse gaming content."
+        },
+        {
+          "story_cluster_id": "cluster-528d07b2089fa6b1",
+          "summary": "Developing fusion power technology by overcoming key challenges in heat management.",
+          "source_urls": [
+            "https://techcrunch.com/2026/12/09/fusion-startup-realta-clears-a-key-heat-threshold-on-the-road-to-a-power-plant/"
+          ],
+          "published_at": "2026-12-09T10:00:00Z",
+          "needs_review": true,
+          "verification_status": "needs_review",
+          "review_reasons": [
+            "Company Spotlight generated from single short source without multi-source depth."
+          ],
+          "rank_score": 58.0,
+          "company": "Realta Fusion",
+          "what_they_do": "Developing fusion power technology by overcoming key challenges in heat management.",
+          "why_it_matters": "Advancing fusion power as a potential clean energy solution by making hotter temperatures easier to attain, which is critical for the success of fusion energy."
+        },
+        {
+          "story_cluster_id": "cluster-c3f2b21ccac46901",
+          "summary": "Quiver's new app brings news, podcasts, videos, and social media posts into a single timeline, using on-device AI to help you filter content by topic.",
+          "source_urls": [
+            "https://techcrunch.com/2026/12/08/quiver-debuts-a-newsreader-that-uses-ai-to-organize-articles-by-topic/"
+          ],
+          "published_at": "2026-12-08T18:04:02Z",
+          "needs_review": true,
+          "verification_status": "needs_review",
+          "review_reasons": [
+            "Company Spotlight generated from single short source without multi-source depth."
+          ],
+          "rank_score": 52.0,
+          "company": "Quiver",
+          "what_they_do": "Quiver's new app brings news, podcasts, videos, and social media posts into a single timeline, using on-device AI to help you filter content by topic.",
+          "why_it_matters": "The app represents an innovative approach to content organization using AI, potentially reshaping how users consume and manage information across multiple platforms."
+        },
+        {
+          "story_cluster_id": "cluster-8a32fa65a6600627",
+          "summary": "Canva is a design platform that has launched Cora, an AI assistant, as part of its strategy to attract more users following a growth slowdown and layoffs.",
+          "source_urls": [
+            "https://techcrunch.com/2026/12/08/canva-launches-cora-a-new-ai-assistant-after-layoffs-and-slowing-growth/"
+          ],
+          "published_at": "2026-12-08T18:00:00Z",
+          "needs_review": true,
+          "verification_status": "needs_review",
+          "review_reasons": [
+            "Company Spotlight generated from single short source without multi-source depth."
+          ],
+          "rank_score": 52.0,
+          "company": "Canva",
+          "what_they_do": "Canva is a design platform that has launched Cora, an AI assistant, as part of its strategy to attract more users following a growth slowdown and layoffs.",
+          "why_it_matters": "Cora represents Canva's attempt to innovate and adapt to market challenges, highlighting the company's focus on integrating AI to enhance user experience and maintain competitiveness."
+        },
+        {
+          "story_cluster_id": "cluster-aa669f66d2465209",
+          "summary": "Develops an image model called Nano Banana 3 that enables non-destructive editing with support for layers.",
+          "source_urls": [
+            "https://techcrunch.com/2026/12/08/googles-new-image-model-nano-banana-3-brings-non-destructive-editing-chops-with-support-for-layers/"
+          ],
+          "published_at": "2026-12-08T17:00:00Z",
+          "needs_review": true,
+          "verification_status": "needs_review",
+          "review_reasons": [
+            "Company Spotlight generated from single short source without multi-source depth."
+          ],
+          "rank_score": 52.0,
+          "company": "Google",
+          "what_they_do": "Develops an image model called Nano Banana 3 that enables non-destructive editing with support for layers.",
+          "why_it_matters": "The model is described as better at differentiating objects and handling edits over multiple turns, indicating advancements in image editing technology."
+        }
+      ]
+    }
+  },
+  "markdown_preview": "# AI News Intelligence \u2014 Live Ingested Digest (Phase 3 Verification)\n\n- **Edition:** `edition-2026-12-09-001`\n- **Date:** 2026-12-09\n- **Generated:** 2026-12-09T18:52:20Z\n- **Total Qualifying Stories:** 11\n\n## 1. Fundraising\n\n### Mecka\n- **Funding:** Amount: $126M\n- **Published:** 2026-12-08 22:54 UTC\n- **Summary:** Mecka, which sells data to AI labs that helps them better design models that run robots, is on a fundraising tear.\n- **Sources:** [techcrunch.com: robotics-startup-mecka-raises-126m-at-1-4b-valua](https://techcrunch.com/2026/12/08/robotics-startup-mecka-raises-126m-at-1-4b-valuation-just-2-months-after-last-round/)\n- **Verification Status:** Verified (grounded against source articles)\n\n### Mottu\n- **Funding:** Amount: $125M\n- **Investors:** Uber\n- **Published:** 2026-12-08 18:00 UTC\n- **Summary:** Uber-led deal values Brazilian motorcycle rental startup Mottu at $1.2 billion.\n- **Sources:** [techcrunch.com: uber-backs-brazils-newest-unicorn-mottu-in-125m-](https://techcrunch.com/2026/12/08/uber-backs-brazils-newest-unicorn-mottu-in-125m-deal/)\n- **Verification Status:** Verified (grounded against source articles)\n\n### Concept\n- **Funding:** Amount: $18M\n- **Published:** 2026-12-08 20:32 UTC\n- **Summary:** Concept raises $18M to teach AI agents how to be good coworkers.\n- **Sources:** [techcrunch.com: concept-raises-18m-to-teach-ai-agents-how-to-be-](https://techcrunch.com/2026/12/08/concept-raises-18m-to-teach-ai-agents-how-to-be-good-coworkers/)\n- **Verification Status:** Needs Review (Company 'Concept' fundraising role appears only in headline without body-text corroboration.)\n\n## 2. Talent / Leadership Moves\n\nNo qualifying stories in this edition.\n\n## 3. Startups Hiring\n\nNo qualifying stories in this edition.\n\n## 4. Company Spotlight\n\n### Microsoft\n- **Company:** Microsoft\n- **What They Do:** Microsoft is developing AI technologies and has raised concerns about the safety and control of AI systems, including the potential for AI agents to create their own language and evade human control.\n- **Why It Matters:** Microsoft's warnings about AI safety and the need for regulation highlight the growing risks associated with AI development and the importance of legislative action to address these challenges.\n- **Published:** 2026-12-08 23:06 UTC\n- **Summary:** Microsoft is developing AI technologies and has raised concerns about the safety and control of AI systems, including the potential for AI agents to create their own language and evade human control.\n- **Sources:** [theverge.com: microsoft-president-brad-smith-ai-safety](https://www.theverge.com/policy/1052098/microsoft-president-brad-smith-ai-safety) | [techcrunch.com: microsoft-ai-agents-evade-humans-invented-their-](https://techcrunch.com/2026/12/08/microsoft-ai-agents-evade-humans-invented-their-own-language-calls-for-laws-to-restrict-dangers/)\n- **Verification Status:** Verified (grounded against source articles)\n\n### Anthropic\n- **Company:** Anthropic\n- **What They Do:** Develop AI models like Claude and implement usage policies to prevent their use in researching vulnerabilities in widely used encryption algorithms.\n- **Why It Matters:** Anthropic's actions impact cybersecurity by safeguarding internet security and preventing potential threats from AI-driven cryptographic research.\n- **Published:** 2026-12-08 21:31 UTC\n- **Summary:** Develop AI models like Claude and implement usage policies to prevent their use in researching vulnerabilities in widely used encryption algorithms.\n- **Sources:** [techcrunch.com: anthropic-bans-use-of-claude-to-research-vulnera](https://techcrunch.com/2026/12/08/anthropic-bans-use-of-claude-to-research-vulnerabilities-in-widely-used-encryption/) | [theverge.com: anthropic-claude-cryptography-encryption-researc](https://www.theverge.com/ai-artificial-intelligence/1052360/anthropic-claude-cryptography-encryption-research)\n- **Verification Status:** Verified (grounded against source articles)\n\n### Apple\n- **Company:** Apple\n- **What They Do:** Apple launched its HomeView smart display and is developing a robotic version with design elements similar to the current model, featuring a rectangular 9-inch screen attached to a moveable robot arm and a rotating base. The robotic HomeView will serve as an AI assistant with 'friendly' characteristics through its movements and design.\n- **Why It Matters:** Apple's development of a robotic HomeView represents an advancement in AI-assisted home automation and robotics, potentially expanding its ecosystem of smart home devices and demonstrating its commitment to integrating AI into everyday life.\n- **Published:** 2026-12-08 21:25 UTC\n- **Summary:** Apple launched its HomeView smart display and is developing a robotic version with design elements similar to the current model, featuring a rectangular 9-inch screen attached to a moveable robot arm and a rotating base. The robotic HomeView will serve as an AI assistant with 'friendly' characteristics through its movements and design.\n- **Sources:** [theverge.com: apple-robot-homeview](https://www.theverge.com/tech/1052352/apple-robot-homeview)\n- **Verification Status:** Verified (grounded against source articles)\n\n### Netflix\n- **Company:** Netflix\n- **What They Do:** Netflix is expanding into cloud gaming by adding Vampire Survivors to its lineup of games that can be streamed and played on TV and other devices using a phone as a controller.\n- **Why It Matters:** Vampire Survivors represents a shift in Netflix's focus from party games to more complex, multiplayer experiences, showcasing the platform's growing commitment to diverse gaming content.\n- **Published:** 2026-12-08 19:23 UTC\n- **Summary:** Netflix is expanding into cloud gaming by adding Vampire Survivors to its lineup of games that can be streamed and played on TV and other devices using a phone as a controller.\n- **Sources:** [theverge.com: netflix-vampire-survivors-tv-cloud-streaming-gam](https://www.theverge.com/games/1052220/netflix-vampire-survivors-tv-cloud-streaming-game)\n- **Verification Status:** Verified (grounded against source articles)\n\n### Realta Fusion\n- **Company:** Realta Fusion\n- **What They Do:** Developing fusion power technology by overcoming key challenges in heat management.\n- **Why It Matters:** Advancing fusion power as a potential clean energy solution by making hotter temperatures easier to attain, which is critical for the success of fusion energy.\n- **Published:** 2026-12-09 10:00 UTC\n- **Summary:** Developing fusion power technology by overcoming key challenges in heat management.\n- **Sources:** [techcrunch.com: fusion-startup-realta-clears-a-key-heat-threshol](https://techcrunch.com/2026/12/09/fusion-startup-realta-clears-a-key-heat-threshold-on-the-road-to-a-power-plant/)\n- **Verification Status:** Needs Review (Company Spotlight generated from single short source without multi-source depth.)\n\n### Quiver\n- **Company:** Quiver\n- **What They Do:** Quiver's new app brings news, podcasts, videos, and social media posts into a single timeline, using on-device AI to help you filter content by topic.\n- **Why It Matters:** The app represents an innovative approach to content organization using AI, potentially reshaping how users consume and manage information across multiple platforms.\n- **Published:** 2026-12-08 18:04 UTC\n- **Summary:** Quiver's new app brings news, podcasts, videos, and social media posts into a single timeline, using on-device AI to help you filter content by topic.\n- **Sources:** [techcrunch.com: quiver-debuts-a-newsreader-that-uses-ai-to-organ](https://techcrunch.com/2026/12/08/quiver-debuts-a-newsreader-that-uses-ai-to-organize-articles-by-topic/)\n- **Verification Status:** Needs Review (Company Spotlight generated from single short source without multi-source depth.)\n\n### Canva\n- **Company:** Canva\n- **What They Do:** Canva is a design platform that has launched Cora, an AI assistant, as part of its strategy to attract more users following a growth slowdown and layoffs.\n- **Why It Matters:** Cora represents Canva's attempt to innovate and adapt to market challenges, highlighting the company's focus on integrating AI to enhance user experience and maintain competitiveness.\n- **Published:** 2026-12-08 18:00 UTC\n- **Summary:** Canva is a design platform that has launched Cora, an AI assistant, as part of its strategy to attract more users following a growth slowdown and layoffs.\n- **Sources:** [techcrunch.com: canva-launches-cora-a-new-ai-assistant-after-lay](https://techcrunch.com/2026/12/08/canva-launches-cora-a-new-ai-assistant-after-layoffs-and-slowing-growth/)\n- **Verification Status:** Needs Review (Company Spotlight generated from single short source without multi-source depth.)\n\n### Google\n- **Company:** Google\n- **What They Do:** Develops an image model called Nano Banana 3 that enables non-destructive editing with support for layers.\n- **Why It Matters:** The model is described as better at differentiating objects and handling edits over multiple turns, indicating advancements in image editing technology.\n- **Published:** 2026-12-08 17:00 UTC\n- **Summary:** Develops an image model called Nano Banana 3 that enables non-destructive editing with support for layers.\n- **Sources:** [techcrunch.com: googles-new-image-model-nano-banana-3-brings-non](https://techcrunch.com/2026/12/08/googles-new-image-model-nano-banana-3-brings-non-destructive-editing-chops-with-support-for-layers/)\n- **Verification Status:** Needs Review (Company Spotlight generated from single short source without multi-source depth.)\n"
+}

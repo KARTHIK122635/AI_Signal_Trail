@@ -1,0 +1,16 @@
+=== ollama --version ===
+Warning: could not connect to a running Ollama instance
+Warning: client version is 0.40.21
+
+=== python run.py model-status ===
+{
+  "base_url": "http://localhost:11434",
+  "configured_model": "qwen3:8b",
+  "service_reachable": true,
+  "model_available": true,
+  "available_models": [
+    "qwen3.8:27b",
+    "qwen3:8b",
+    "qwen3:4b"
+  ]
+}

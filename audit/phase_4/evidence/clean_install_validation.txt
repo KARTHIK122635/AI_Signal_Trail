@@ -1,0 +1,251 @@
+Base Python: python.exe
+
+=== 1. Create fresh venv (exit=0) ===
+
+
+
+=== 2. Python version (exit=0) ===
+
+Python 3.11.9
+
+=== 3. Upgrade pip (exit=0) ===
+
+Requirement already satisfied: pip in c:\users\karth\appdata\local\temp\ai_news_clean_p4_xmq87ya5\venv\lib\site-packages (24.0)
+Collecting pip
+  Using cached pip-26.3-py3-none-any.whl.metadata (4.6 kB)
+Using cached pip-26.3-py3-none-any.whl (2.0 MB)
+Installing collected packages: pip
+  Attempting uninstall: pip
+    Found existing installation: pip 24.0
+    Uninstalling pip-24.0:
+      Successfully uninstalled pip-24.0
+Successfully installed pip-26.3
+
+=== 4. Install requirements.txt (exit=0) ===
+
+Collecting fastapi<1.0.0,>=0.115.0 (from -r requirements.txt (line 1))
+  Using cached fastapi-0.166.0-py3-none-any.whl.metadata (27 kB)
+Collecting uvicorn<1.0.0,>=0.32.0 (from -r requirements.txt (line 2))
+  Using cached uvicorn-0.56.0-py3-none-any.whl.metadata (6.8 kB)
+Collecting pydantic<3.0.0,>=2.9.0 (from -r requirements.txt (line 3))
+  Using cached pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)
+Collecting pydantic-settings<3.0.0,>=2.6.0 (from -r requirements.txt (line 4))
+  Using cached pydantic_settings-2.16.4-py3-none-any.whl.metadata (4.0 kB)
+Collecting httpx<0.29.0,>=0.27.2 (from -r requirements.txt (line 5))
+  Using cached httpx-0.28.1-py3-none-any.whl.metadata (7.1 kB)
+Collecting feedparser<7.0.0,>=6.0.11 (from -r requirements.txt (line 6))
+  Using cached feedparser-6.0.14-py3-none-any.whl.metadata (2.7 kB)
+Collecting beautifulsoup4<5.0.0,>=4.12.3 (from -r requirements.txt (line 7))
+  Using cached beautifulsoup4-4.15.0-py3-none-any.whl.metadata (3.8 kB)
+Collecting lxml==5.3.0 (from -r requirements.txt (line 8))
+  Using cached lxml-5.3.0-cp311-cp311-win_amd64.whl.metadata (3.9 kB)
+Collecting SQLAlchemy<2.1.0,>=2.0.35 (from -r requirements.txt (line 9))
+  Using cached sqlalchemy-2.0.59-cp311-cp311-win_amd64.whl.metadata (9.9 kB)
+Collecting PyYAML<7.0.0,>=6.0.2 (from -r requirements.txt (line 10))
+  Using cached pyyaml-6.0.4-cp311-cp311-win_amd64.whl.metadata (2.4 kB)
+Collecting python-dotenv<2.0.0,>=1.0.1 (from -r requirements.txt (line 11))
+  Using cached python_dotenv-1.2.4-py3-none-any.whl.metadata (29 kB)
+Collecting rapidfuzz<4.0.0,>=3.10.0 (from -r requirements.txt (line 12))
+  Using cached rapidfuzz-3.14.7-cp311-cp311-win_amd64.whl.metadata (12 kB)
+Collecting pytest<10.0.0,>=8.3.0 (from -r requirements.txt (line 13))
+  Using cached pytest-9.2.0-py3-none-any.whl.metadata (7.9 kB)
+Collecting pytest-asyncio<2.0.0,>=0.24.0 (from -r requirements.txt (line 14))
+  Using cached pytest_asyncio-1.5.0-py3-none-any.whl.metadata (4.4 kB)
+Collecting respx<1.0.0,>=0.21.1 (from -r requirements.txt (line 15))
+  Using cached respx-0.23.1-py2.py3-none-any.whl.metadata (4.3 kB)
+Collecting starlette>=1.6.0 (from fastapi<1.0.0,>=0.115.0->-r requirements.txt (line 1))
+  Using cached starlette-1.10.0-py3-none-any.whl.metadata (6.6 kB)
+Collecting anyio>=4.1.0 (from fastapi<1.0.0,>=0.115.0->-r requirements.txt (line 1))
+  Using cached anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+Collecting typing-extensions>=4.8.0 (from fastapi<1.0.0,>=0.115.0->-r requirements.txt (line 1))
+  Using cached typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting typing-inspection>=0.4.2 (from fastapi<1.0.0,>=0.115.0->-r requirements.txt (line 1))
+  Using cached typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+Collecting annotated-doc>=0.0.2 (from fastapi<1.0.0,>=0.115.0->-r requirements.txt (line 1))
+  Using cached annotated_doc-0.0.7-py3-none-any.whl.metadata (6.4 kB)
+Collecting opentelemetry-api>=1.44.0 (from fastapi<1.0.0,>=0.115.0->-r requirements.txt (line 1))
+  Using cached opentelemetry_api-1.46.1-py3-none-any.whl.metadata (1.5 kB)
+Collecting click>=7.0 (from uvicorn<1.0.0,>=0.32.0->-r requirements.txt (line 2))
+  Using cached click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+Collecting h11>=0.8 (from uvicorn<1.0.0,>=0.32.0->-r requirements.txt (line 2))
+  Using cached h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+Collecting annotated-types>=0.6.0 (from pydantic<3.0.0,>=2.9.0->-r requirements.txt (line 3))
+  Using cached annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+Collecting pydantic-core==2.50.5 (from pydantic<3.0.0,>=2.9.0->-r requirements.txt (line 3))
+  Using cached pydantic_core-2.50.5-cp311-cp311-win_amd64.whl.metadata (6.7 kB)
+Collecting certifi (from httpx<0.29.0,>=0.27.2->-r requirements.txt (line 5))
+  Using cached certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+Collecting httpcore==1.* (from httpx<0.29.0,>=0.27.2->-r requirements.txt (line 5))
+  Using cached httpcore-1.0.9-py3-none-any.whl.metadata (21 kB)
+Collecting idna (from httpx<0.29.0,>=0.27.2->-r requirements.txt (line 5))
+  Using cached idna-3.21-py3-none-any.whl.metadata (7.2 kB)
+Collecting feedparser-sgmllib<3,>=2 (from feedparser<7.0.0,>=6.0.11->-r requirements.txt (line 6))
+  Using cached feedparser_sgmllib-2.1.0-py3-none-any.whl.metadata (926 bytes)
+Collecting soupsieve>=1.6.1 (from beautifulsoup4<5.0.0,>=4.12.3->-r requirements.txt (line 7))
+  Using cached soupsieve-4.1.4-py3-none-any.whl.metadata (4.4 kB)
+Collecting greenlet>=1 (from SQLAlchemy<2.1.0,>=2.0.35->-r requirements.txt (line 9))
+  Using cached greenlet-3.5.6-cp311-cp311-win_amd64.whl.metadata (3.9 kB)
+Collecting colorama>=0.4 (from pytest<10.0.0,>=8.3.0->-r requirements.txt (line 13))
+  Using cached colorama-0.4.6-py2.py3-none-any.whl.metadata (17 kB)
+Collecting iniconfig>=2 (from pytest<10.0.0,>=8.3.0->-r requirements.txt (line 13))
+  Using cached iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+Collecting packaging>=24 (from pytest<10.0.0,>=8.3.0->-r requirements.txt (line 13))
+  Using cached packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+Collecting pluggy<2,>=1.6 (from pytest<10.0.0,>=8.3.0->-r requirements.txt (line 13))
+  Using cached pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+Collecting pygments>=2.15 (from pytest<10.0.0,>=8.3.0->-r requirements.txt (line 13))
+  Using cached pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+Using cached lxml-5.3.0-cp311-cp311-win_amd64.whl (3.8 MB)
+Using cached fastapi-0.166.0-py3-none-any.whl (161 kB)
+Using cached uvicorn-0.56.0-py3-none-any.whl (88 kB)
+Using cached pydantic-2.14.4-py3-none-any.whl (494 kB)
+Using cached pydantic_core-2.50.5-cp311-cp311-win_amd64.whl (2.3 MB)
+Using cached pydantic_settings-2.16.4-py3-none-any.whl (85 kB)
+Using cached httpx-0.28.1-py3-none-any.whl (73 kB)
+Using cached feedparser-6.0.14-py3-none-any.whl (80 kB)
+Using cached beautifulsoup4-4.15.0-py3-none-any.whl (109 kB)
+Using cached sqlalchemy-2.0.59-cp311-cp311-win_amd64.whl (2.2 MB)
+Using cached pyyaml-6.0.4-cp311-cp311-win_amd64.whl (161 kB)
+Using cached python_dotenv-1.2.4-py3-none-any.whl (23 kB)
+Using cached rapidfuzz-3.14.7-cp311-cp311-win_amd64.whl (1.7 MB)
+Using cached pytest-9.2.0-py3-none-any.whl (411 kB)
+Using cached pytest_asyncio-1.5.0-py3-none-any.whl (17 kB)
+Using cached respx-0.23.1-py2.py3-none-any.whl (25 kB)
+Using cached feedparser_sgmllib-2.1.0-py3-none-any.whl (11 kB)
+Using cached httpcore-1.0.9-py3-none-any.whl (78 kB)
+Using cached pluggy-1.7.0-py3-none-any.whl (27 kB)
+Using cached annotated_doc-0.0.7-py3-none-any.whl (5.3 kB)
+Using cached annotated_types-0.8.0-py3-none-any.whl (13 kB)
+Using cached anyio-4.16.0-py3-none-any.whl (134 kB)
+Using cached click-8.5.1-py3-none-any.whl (126 kB)
+Using cached colorama-0.4.6-py2.py3-none-any.whl (25 kB)
+Using cached greenlet-3.5.6-cp311-cp311-win_amd64.whl (323 kB)
+Using cached h11-0.16.0-py3-none-any.whl (37 kB)
+Using cached idna-3.21-py3-none-any.whl (69 kB)
+Using cached iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+Using cached opentelemetry_api-1.46.1-py3-none-any.whl (65 kB)
+Using cached packaging-26.4-py3-none-any.whl (140 kB)
+Using cached pygments-2.21.0-py3-none-any.whl (1.3 MB)
+Using cached soupsieve-4.1.4-py3-none-any.whl (62 kB)
+Using cached starlette-1.10.0-py3-none-any.whl (80 kB)
+Using cached typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+Using cached typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+Using cached certifi-2026.11.20-py3-none-any.whl (127 kB)
+Installing collected packages: typing-extensions, soupsieve, rapidfuzz, PyYAML, python-dotenv, pygments, pluggy, packaging, lxml, iniconfig, idna, h11, greenlet, feedparser-sgmllib, colorama, click, certifi, annotated-types, annotated-doc, uvicorn, typing-inspection, SQLAlchemy, pytest, pydantic-core, opentelemetry-api, httpcore, feedparser, beautifulsoup4, anyio, starlette, pytest-asyncio, pydantic, httpx, respx, pydantic-settings, fastapi
+
+Successfully installed PyYAML-6.0.4 SQLAlchemy-2.0.59 annotated-doc-0.0.7 annotated-types-0.8.0 anyio-4.16.0 beautifulsoup4-4.15.0 certifi-2026.11.20 click-8.5.1 colorama-0.4.6 fastapi-0.166.0 feedparser-6.0.14 feedparser-sgmllib-2.1.0 greenlet-3.5.6 h11-0.16.0 httpcore-1.0.9 httpx-0.28.1 idna-3.21 iniconfig-2.3.1 lxml-5.3.0 opentelemetry-api-1.46.1 packaging-26.4 pluggy-1.7.0 pydantic-2.14.4 pydantic-core-2.50.5 pydantic-settings-2.16.4 pygments-2.21.0 pytest-9.2.0 pytest-asyncio-1.5.0 python-dotenv-1.2.4 rapidfuzz-3.14.7 respx-0.23.1 soupsieve-4.1.4 starlette-1.10.0 typing-extensions-4.16.0 typing-inspection-0.4.5 uvicorn-0.56.0
+
+=== 5. pip check (exit=0) ===
+
+No broken requirements found.
+
+=== 6. Database init-db (temp DB) (exit=0) ===
+
+{
+  "database_url": "sqlite:///<TEMP_DIR>/clean_test.db",
+  "initialized": true,
+  "healthy": true
+}
+
+2026-12-10T00:38:31+0530 | INFO     | app.storage.database | SQLite database initialized successfully (sqlite:///<TEMP_DIR>/clean_test.db)
+
+=== 7. FastAPI startup check (temp DB) (exit=0) ===
+
+GET /: 200 GET /health: 200 GET /docs: 200 GET /editions/latest: 404
+
+<TEMP_DIR>\venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+2026-12-10T00:38:36+0530 | INFO     | app.main | Application startup: {'app_name': 'AI News Intelligence Platform', 'app_version': '0.1.0', 'app_env': 'development', 'debug': False, 'database_url': 'sqlite:///<TEMP_DIR>/clean_test.db', 'log_level': 'INFO', 'log_file': 'C:\\Users\\karth\\AppData\\Local\\Temp\\ai_news_clean_p4_xmq87ya5\\clean_app.log', 'http_timeout': 15.0, 'max_retries': 2, 'llm_provider': 'ollama', 'llm_mock_mode': True, 'ollama_base_url': 'http://localhost:11434', 'ollama_model': 'qwen3:8b', 'ollama_timeout': 180.0, 'ollama_num_ctx': 8192, 'qwen_api_key_configured': False, 'qwen_base_url': None, 'qwen_model': None}
+2026-12-10T00:38:36+0530 | INFO     | app.storage.database | SQLite database initialized successfully (sqlite:///<TEMP_DIR>/clean_test.db)
+
+=== 8. Full pytest suite (fresh venv) (exit=0) ===
+
+============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.2.0, pluggy-1.7.0 -- <TEMP_DIR>\venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: <PROJECT_ROOT>
+configfile: pytest.ini
+plugins: anyio-4.16.0, asyncio-1.5.0, respx-0.23.1
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collecting ... collected 72 items
+
+tests/test_api.py::test_root_and_health_endpoints_return_healthy_status PASSED [  1%]
+tests/test_api.py::test_health_endpoint_reports_unhealthy_when_database_fails PASSED [  2%]
+tests/test_clustering.py::test_related_articles_form_one_cluster_and_preserve_all_source_urls PASSED [  4%]
+tests/test_clustering.py::test_clustering_is_deterministic_across_input_orderings PASSED [  5%]
+tests/test_clustering.py::test_case_a_same_company_same_topic_different_events_remain_separate PASSED [  6%]
+tests/test_clustering.py::test_case_b_same_company_separate_product_announcements_remain_separate PASSED [  8%]
+tests/test_clustering.py::test_case_c_same_company_separate_funding_rounds_remain_separate PASSED [  9%]
+tests/test_clustering.py::test_case_d_same_company_separate_leadership_announcements_remain_separate PASSED [ 11%]
+tests/test_clustering.py::test_case_e_same_event_different_headlines_cluster_and_preserve_all_urls PASSED [ 12%]
+tests/test_clustering.py::test_case_f_related_developments_remain_separate_clusters PASSED [ 13%]
+tests/test_clustering.py::test_separate_milestones_of_broader_event_remain_separate_clusters PASSED [ 15%]
+tests/test_clustering.py::test_separate_announcements_in_same_subject_area_remain_separate_clusters PASSED [ 16%]
+tests/test_config.py::test_environment_configuration_loads_correctly PASSED [ 18%]
+tests/test_config.py::test_missing_qwen_credentials_do_not_prevent_startup_and_secrets_never_logged PASSED [ 19%]
+tests/test_config.py::test_yaml_source_configuration_loads_correctly PASSED [ 20%]
+tests/test_config.py::test_invalid_yaml_source_configuration_raises_error PASSED [ 22%]
+tests/test_database.py::test_database_initializes_saves_and_prevents_duplicate_inserts PASSED [ 23%]
+tests/test_database.py::test_offline_end_to_end_pipeline_with_fixtures PASSED [ 25%]
+tests/test_database.py::test_pipeline_rejects_invalid_items_without_dropping_valid_articles PASSED [ 26%]
+tests/test_deduplicator.py::test_identifies_identical_and_tracking_variant_urls_as_duplicates PASSED [ 27%]
+tests/test_deduplicator.py::test_identifies_near_duplicate_cross_domain_reprint PASSED [ 29%]
+tests/test_deduplicator.py::test_same_company_different_events_remain_separate PASSED [ 30%]
+tests/test_deduplicator.py::test_version_round_and_leadership_conflicts_prevent_false_dedup PASSED [ 31%]
+tests/test_deduplicator.py::test_ipo_milestones_and_cryptography_announcements_not_deduplicated PASSED [ 33%]
+tests/test_digest_generator.py::test_digest_groups_all_four_categories_excludes_invalid_and_preserves_review_status PASSED [ 34%]
+tests/test_digest_generator.py::test_digest_handles_zero_stories_empty_sections_and_corrupt_records_safely PASSED [ 36%]
+tests/test_edition_database_and_api.py::test_edition_repository_saves_retrieves_latest_by_id_and_preserves_history PASSED [ 37%]
+tests/test_edition_database_and_api.py::test_edition_api_lifecycle_offline_without_ollama_and_error_cases PASSED [ 38%]
+tests/test_edition_database_and_api.py::test_edition_api_handles_database_failure_cleanly PASSED [ 40%]
+tests/test_extraction_pipeline_and_db.py::test_phase2_pipeline_with_mocked_ollama_preserves_phase1_and_prevents_duplicates PASSED [ 41%]
+tests/test_extraction_pipeline_and_db.py::test_fixed_evaluation_dataset_metrics_and_failure_isolation PASSED [ 43%]
+tests/test_extraction_pipeline_and_db.py::test_extraction_service_preserves_complete_urls_and_flags_misidentified_company PASSED [ 44%]
+tests/test_extraction_schemas.py::test_valid_four_category_schemas_and_missing_optional_fields PASSED [ 45%]
+tests/test_extraction_schemas.py::test_invalid_category_incorrect_types_and_malformed_payload_rejected PASSED [ 47%]
+tests/test_fact_verifier.py::test_supported_fundraising_and_url_integrity PASSED [ 48%]
+tests/test_fact_verifier.py::test_unsupported_company_amount_investor_and_unrelated_number_context PASSED [ 50%]
+tests/test_fact_verifier.py::test_talent_moves_person_previous_role_and_new_role_verification PASSED [ 51%]
+tests/test_fact_verifier.py::test_multi_source_contradiction_low_confidence_and_missing_evidence PASSED [ 52%]
+tests/test_fact_verifier.py::test_investor_case_a_company_and_investor_in_headline PASSED [ 54%]
+tests/test_fact_verifier.py::test_investor_case_b_investor_in_headline_company_in_body PASSED [ 55%]
+tests/test_fact_verifier.py::test_investor_case_c_multiple_companies_and_investors_in_one_article PASSED [ 56%]
+tests/test_fact_verifier.py::test_investor_case_d_investor_in_separate_funding_announcement PASSED [ 58%]
+tests/test_fact_verifier.py::test_investor_case_e_company_in_unrelated_context PASSED [ 59%]
+tests/test_fact_verifier.py::test_investor_case_f_correct_company_and_investor_same_event PASSED [ 61%]
+tests/test_fact_verifier.py::test_funding_amount_association_edge_cases PASSED [ 62%]
+tests/test_fact_verifier.py::test_leadership_relationship_unrelated_person_and_roles PASSED [ 63%]
+tests/test_fact_verifier.py::test_hiring_verification_requires_active_recruitment_evidence PASSED [ 65%]
+tests/test_fact_verifier.py::test_source_url_completeness_rejects_silent_omissions PASSED [ 66%]
+tests/test_html_connector.py::test_html_connector_extracts_articles_and_excludes_nav_and_ads PASSED [ 68%]
+tests/test_html_connector.py::test_html_connector_handles_malformed_html_gracefully PASSED [ 69%]
+tests/test_html_connector.py::test_html_connector_reports_unparseable_empty_page PASSED [ 70%]
+tests/test_html_connector.py::test_html_connector_prefers_full_content_and_marks_partial_and_fallback PASSED [ 72%]
+tests/test_markdown_renderer.py::test_markdown_renderer_sections_links_escaping_and_empty_messages PASSED [ 73%]
+tests/test_ollama_client.py::test_ollama_successful_connection_and_chat_json PASSED [ 75%]
+tests/test_ollama_client.py::test_ollama_model_unavailable_detected_and_chat_raises_model_not_found PASSED [ 76%]
+tests/test_ollama_client.py::test_ollama_service_unavailable_and_timeout PASSED [ 77%]
+tests/test_ollama_client.py::test_ollama_invalid_malformed_and_empty_responses PASSED [ 79%]
+tests/test_prompts.py::test_prompts_include_anti_hallucination_rules_cluster_urls_and_injection_fence PASSED [ 80%]
+tests/test_relevance_and_ranking.py::test_relevance_filter_retains_startup_stories_and_drops_off_topic PASSED [ 81%]
+tests/test_relevance_and_ranking.py::test_ranking_is_deterministic_favors_recency_and_signal_and_handles_missing_dates PASSED [ 83%]
+tests/test_rss_connector.py::test_rss_feed_parsing PASSED                [ 84%]
+tests/test_rss_connector.py::test_atom_feed_parsing PASSED               [ 86%]
+tests/test_rss_connector.py::test_missing_feed_fields_handled_gracefully PASSED [ 87%]
+tests/test_rss_connector.py::test_invalid_feed_response_raises_connector_error PASSED [ 88%]
+tests/test_rss_connector.py::test_http_error_and_source_isolation PASSED [ 90%]
+tests/test_rss_connector.py::test_network_timeout_raises_connector_error PASSED [ 91%]
+tests/test_text_cleaner.py::test_clean_article_text_strips_tags_scripts_styles_nav_and_ads PASSED [ 93%]
+tests/test_text_cleaner.py::test_clean_article_text_falls_back_gracefully_without_fabrication PASSED [ 94%]
+tests/test_text_cleaner.py::test_text_cleaner_marks_title_only_content_as_fallback_not_complete PASSED [ 95%]
+tests/test_url_normalizer.py::test_removes_utm_and_tracking_parameters PASSED [ 97%]
+tests/test_url_normalizer.py::test_preserves_meaningful_query_parameters_and_sorts_consistently PASSED [ 98%]
+tests/test_url_normalizer.py::test_root_slash_preserved_and_invalid_url_rejected PASSED [100%]
+
+============================== warnings summary ===============================
+..\..\..\..\AppData\Local\Temp\ai_news_clean_p4_xmq87ya5\venv\Lib\site-packages\fastapi\testclient.py:1
+  <TEMP_DIR>\venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 72 passed, 1 warning in 9.85s ========================
