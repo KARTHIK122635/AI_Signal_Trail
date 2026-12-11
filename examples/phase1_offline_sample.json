@@ -1,0 +1,150 @@
+{
+  "run_summary": {
+    "run_id": "run-20261209T115103Z-85f2260f",
+    "started_at": "2026-12-09T11:51:03.916991Z",
+    "completed_at": "2026-12-09T11:51:04.458065Z",
+    "total_sources_configured": 3,
+    "sources_enabled": 3,
+    "sources_succeeded": 3,
+    "sources_failed": 0,
+    "total_items_fetched": 10,
+    "valid_articles": 10,
+    "invalid_articles": 0,
+    "duplicate_articles_identified": 1,
+    "duplicate_groups_merged": 1,
+    "story_clusters_created": 7,
+    "articles_saved": 10,
+    "clusters_saved": 7,
+    "source_results": [
+      {
+        "source_name": "TechWire Daily",
+        "source_url": "https://techwire.example.com/feed.xml",
+        "source_type": "rss",
+        "status": "success",
+        "items_fetched": 4,
+        "error_message": null,
+        "duration_ms": 21.85
+      },
+      {
+        "source_name": "VenturePulse",
+        "source_url": "https://venturepulse.example.com/atom.xml",
+        "source_type": "atom",
+        "status": "success",
+        "items_fetched": 3,
+        "error_message": null,
+        "duration_ms": 7.62
+      },
+      {
+        "source_name": "StartupDispatch",
+        "source_url": "https://startupdispatch.example.com/news",
+        "source_type": "html",
+        "status": "success",
+        "items_fetched": 3,
+        "error_message": null,
+        "duration_ms": 304.52
+      }
+    ]
+  },
+  "duplicates": [
+    {
+      "title": "VectorScale raises $25 million in Series B funding",
+      "source_name": "VenturePulse",
+      "url": "https://techwire.example.com/news/vectorscale-series-b/?fbclid=IwAR999&utm_source=venturepulse",
+      "normalized_url": "https://techwire.example.com/news/vectorscale-series-b",
+      "similarity_score": 100.0,
+      "duplicate_reason": "Exact normalized URL match",
+      "canonical_article_url": "https://techwire.example.com/news/vectorscale-series-b?utm_source=rss&utm_medium=feed#top"
+    }
+  ],
+  "clusters": [
+    {
+      "cluster_id": "cluster-1ece44155ab4aae5",
+      "representative_title": "HyperGrid AI opens 18 engineering roles after seed round",
+      "article_count": 1,
+      "source_names": [
+        "VenturePulse"
+      ],
+      "source_urls": [
+        "https://venturepulse.example.com/hiring/hypergrid-ai-roles?gclid=xyz123"
+      ],
+      "cluster_reason": "Single-article event cluster"
+    },
+    {
+      "cluster_id": "cluster-c17c419ebea2283f",
+      "representative_title": "VectorScale announces a new Series B funding round",
+      "article_count": 4,
+      "source_names": [
+        "TechWire Daily",
+        "VenturePulse",
+        "StartupDispatch"
+      ],
+      "source_urls": [
+        "https://techwire.example.com/news/vectorscale-series-b?utm_source=rss&utm_medium=feed#top",
+        "https://techwire.example.com/news/vectorscale-series-b/?fbclid=IwAR999&utm_source=venturepulse",
+        "https://venturepulse.example.com/deals/vectorscale-25m-investment?utm_source=atom",
+        "https://startupdispatch.example.com/articles/vectorscale-series-b-announcement"
+      ],
+      "cluster_reason": "Event similarity with 'VectorScale raises $25 million in Series B funding' (combined=72.8, title=83.3, text=59.9)"
+    },
+    {
+      "cluster_id": "cluster-c3329cd1f37acb76",
+      "representative_title": "VectorScale hires Dr. Elena Vance as Chief Technology Officer",
+      "article_count": 1,
+      "source_names": [
+        "TechWire Daily"
+      ],
+      "source_urls": [
+        "https://techwire.example.com/news/vectorscale-cto-hire?utm_campaign=leadership"
+      ],
+      "cluster_reason": "Single-article event cluster"
+    },
+    {
+      "cluster_id": "cluster-bc225e7ba578f1a4",
+      "representative_title": "CloudMesh experiences 45-minute API outage across US-East",
+      "article_count": 1,
+      "source_names": [
+        "TechWire Daily"
+      ],
+      "source_urls": [
+        "https://techwire.example.com/news/cloudmesh-outage"
+      ],
+      "cluster_reason": "Single-article event cluster"
+    },
+    {
+      "cluster_id": "cluster-a203ae15814f01ee",
+      "representative_title": "NeuralOps launches v2.0 model monitoring suite",
+      "article_count": 1,
+      "source_names": [
+        "StartupDispatch"
+      ],
+      "source_urls": [
+        "https://startupdispatch.example.com/articles/neuralops-launches-v2"
+      ],
+      "cluster_reason": "Single-article event cluster"
+    },
+    {
+      "cluster_id": "cluster-c0a251c71f93772c",
+      "representative_title": "QuantumDB closes $8M seed round for serverless vector storage",
+      "article_count": 1,
+      "source_names": [
+        "StartupDispatch"
+      ],
+      "source_urls": [
+        "https://startupdispatch.example.com/articles/quantum-db-seed-funding"
+      ],
+      "cluster_reason": "Single-article event cluster"
+    },
+    {
+      "cluster_id": "cluster-5fa3345332142ad3",
+      "representative_title": "StealthOps launches open-source Kubernetes security scanner",
+      "article_count": 1,
+      "source_names": [
+        "TechWire Daily"
+      ],
+      "source_urls": [
+        "https://techwire.example.com/news/stealthops-scanner"
+      ],
+      "cluster_reason": "Single-article event cluster"
+    }
+  ]
+}
