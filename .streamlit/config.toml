@@ -1,0 +1,51 @@
+[server]
+headless = true
+
+[theme]
+base = "light"
+primaryColor = "#111827"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F8FAFC"
+textColor = "#0F172A"
+borderColor = "#E2E8F0"
+linkColor = "#1D4ED8"
+codeBackgroundColor = "#F1F5F9"
+codeTextColor = "#0F172A"
+redColor = "#DC2626"
+orangeColor = "#D97706"
+yellowColor = "#D97706"
+greenColor = "#16A34A"
+blueColor = "#2563EB"
+violetColor = "#6D28D9"
+grayColor = "#64748B"
+font = "'Inter':https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+headingFont = "'Inter':https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&display=swap"
+codeFont = "'JetBrains Mono':https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap"
+baseFontSize = 14
+baseFontWeight = 400
+headingFontSizes = ["28px", "22px", "18px", "15px", "14px", "13px"]
+headingFontWeights = [600, 600, 600, 600, 500, 500]
+metricValueFontSize = "1.2rem"
+metricValueFontWeight = 600
+linkUnderline = true
+baseRadius = "8px"
+buttonRadius = "8px"
+showWidgetBorder = true
+showSidebarBorder = true
+paddingTop = "1.25rem"
+paddingBottom = "2rem"
+dataframeBorderColor = "#E2E8F0"
+dataframeHeaderBackgroundColor = "#F8FAFC"
+dataframeHeaderTextColor = "#0F172A"
+
+[theme.sidebar]
+backgroundColor = "#F8FAFC"
+secondaryBackgroundColor = "#F1F5F9"
+textColor = "#0F172A"
+borderColor = "#E2E8F0"
+linkColor = "#1D4ED8"
+codeBackgroundColor = "#F1F5F9"
+codeTextColor = "#0F172A"
+primaryColor = "#111827"
+paddingTop = "0.75rem"
+paddingBottom = "1rem"

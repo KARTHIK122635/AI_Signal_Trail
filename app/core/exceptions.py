@@ -48,17 +48,37 @@ class ExtractionError(AppBaseError):
     """Base exception for Phase 2 LLM extraction failures."""
 
 
-class OllamaUnavailableError(ExtractionError):
-    """Raised when the local Ollama inference server cannot be reached or times out."""
+class LLMConfigurationError(ExtractionError):
+    """Raised when Gemini live inference is selected without valid API credentials or configuration."""
+
+
+class LLMUnavailableError(ExtractionError):
+    """Raised when the Gemini API service cannot be reached or returns transient server failures."""
+
+
+class LLMRateLimitError(LLMUnavailableError):
+    """Raised when the Gemini API rejects requests due to quota or rate limits (HTTP 429)."""
+
+
+class LLMTimeoutError(LLMUnavailableError):
+    """Raised when a Gemini API request exceeds the configured timeout."""
 
 
 class ModelNotFoundError(ExtractionError):
-    """Raised when the configured local Ollama model is not installed or available."""
+    """Raised when the configured Gemini model identifier is invalid or unavailable."""
 
 
 class LLMResponseError(ExtractionError):
-    """Raised when Ollama returns empty, malformed, or schema-invalid output."""
+    """Raised when Gemini returns empty, malformed, or schema-invalid output."""
 
 
 class VerificationError(AppBaseError):
     """Raised when independent fact verification encounters an unrecoverable input error."""
+
+
+class IngestionAlreadyRunningError(AppBaseError):
+    """Raised when a manual ingestion is requested while another run is active."""
+
+
+class SchedulerStateError(AppBaseError):
+    """Raised when an invalid scheduler lifecycle transition is requested."""

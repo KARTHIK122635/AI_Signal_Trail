@@ -2,7 +2,7 @@
 
 **Base URL (Local Default):** `http://127.0.0.1:8000`  
 **Interactive Docs:** `http://127.0.0.1:8000/docs` (Swagger UI) and `/redoc`  
-**Ollama Independence:** All API endpoints operate purely against persisted SQLite data and do **not** require a running Ollama daemon or external API keys.
+**LLM Independence:** `/`, `/health`, `/sources`, `/articles`, `/editions/*`, `/scheduler/*`, and offline mock extraction operate purely against persisted SQLite data without requiring live Gemini calls or API keys. Live extraction (`POST /extraction/run` with `mock_mode=false`) invokes Google Gemini (`gemini-3.5-flash`) cleanly via `GEMINI_API_KEY` and captures `usage_metadata` token/cost telemetry cleanly.
 
 ---
 
@@ -16,6 +16,19 @@
 | `POST` | `/editions/generate` | Compile, validate & save an edition from SQLite extractions | `200` | `422`, `500`, `503` |
 | `GET` | `/editions/latest` | Retrieve most recently generated edition (JSON + Markdown) | `200` | `404`, `503` |
 | `GET` | `/editions/{edition_id}` | Retrieve historical edition by ID | `200` | `404`, `503` |
+| `GET` | `/system/status` | System health, SQLite counts, and Gemini / Mock Mode / Config Error status | `200` | — |
+| `GET` | `/sources` | Configured RSS, Atom, and HTML news sources | `200` | `500` |
+| `GET` | `/articles` | Persisted articles, source breakdown, and recent ingestion runs | `200` | `503` |
+| `POST` | `/ingestion/run` | Trigger Phase 1 ingestion pipeline (lock-protected) | `200` | `400`, `409`, `500`, `503` |
+| `GET` | `/scheduler/status` | Inspect automated scheduler state, interval, next/last run, and errors | `200` | — |
+| `POST` | `/scheduler/start` | Start automated 60-minute ingestion scheduler | `200` | `400`, `409` |
+| `POST` | `/scheduler/pause` | Pause future scheduled runs cleanly | `200` | `409` |
+| `POST` | `/scheduler/resume` | Resume paused scheduled runs and recompute next run | `200` | `409` |
+| `POST` | `/scheduler/stop` | Stop future scheduled runs without killing active run | `200` | — |
+| `POST` | `/scheduler/run-now` | Trigger immediate manual ingestion under shared concurrency lock | `200` | `400`, `409`, `500`, `503` |
+| `GET` | `/extractions` | Filterable extracted stories + verification badges + run stats | `200` | `503` |
+| `POST` | `/extraction/run` | Trigger Phase 2 extraction (Gemini Live or Mock Mode, lock-protected) | `200` | `400`, `409`, `429`, `500`, `503` |
+| `GET` | `/editions` | List stored historical edition summaries newest first | `200` | `503` |
 
 ---
 
@@ -229,4 +242,47 @@ Invoke-RestMethod -Method Get -Uri "http://127.0.0.1:8000/editions/edition-2026-
 {
   "detail": "Edition 'edition-does-not-exist-999' was not found."
 }
+```
+
+---
+
+## 4. Dashboard & Pipeline Control Endpoints (`app/api/dashboard_routes.py`)
+
+### `GET /system/status`
+Returns non-secret telemetry across FastAPI, SQLite, active locks, and the configured LLM state (`Mock Mode`, `Gemini Live`, `API Configuration Error`, or `Gemini API Error`). Query parameter `check_llm=true` (default) probes Gemini model metadata cleanly via `GeminiClient.check_model_available()` only when `LLM_MOCK_MODE=false`. Never leaks `GEMINI_API_KEY`.
+
+### `POST /extraction/run`
+Optional JSON body: `{"force_reprocess": false, "mock_mode": null, "limit": null}`.
+- `400 Bad Request`: Returned as `{"detail": "API Configuration Error: ..."}` if live Gemini mode is selected without `GEMINI_API_KEY`.
+- `409 Conflict`: Returned if another extraction run holds `app.state.extraction_lock`.
+- `429 Too Many Requests`: Returned when Gemini rate limits remain exhausted after bounded retries.
+- `503 Service Unavailable`: Returned when Gemini API is unreachable, times out, or configured model is unavailable.
+
+**PowerShell Example:**
+```powershell
+Invoke-RestMethod -Method Get -Uri "http://127.0.0.1:8000/system/status"
+Invoke-RestMethod -Method Post -Uri "http://127.0.0.1:8000/extraction/run" `
+  -ContentType "application/json" `
+  -Body '{"force_reprocess": false, "mock_mode": true}'
+```
+
+---
+
+## 5. Automated Ingestion Scheduler Endpoints (`app/api/scheduler_routes.py`)
+
+| Method | Path | Behavior & Error Codes |
+| --- | --- | --- |
+| `GET` | `/scheduler/status` | Returns `enabled`, `running`, `paused`, `interval_minutes`, `auto_start`, `next_run_time`, `last_run_time`, `last_run_status`, `last_run_duration`, `last_run_articles`, `last_run_trigger_type`, `current_run_started_at`, `ingestion_running`, and `error_message`. Hydrates historical run metrics from `ingestion_runs` across restarts. |
+| `POST` | `/scheduler/start` | Starts the periodic job with first run at `now + INGESTION_INTERVAL_MINUTES` (never triggers an immediate duplicate boot run). Returns `400` if `INGESTION_SCHEDULER_ENABLED=false` or `409` in multi-worker mode. |
+| `POST` | `/scheduler/pause` | Pauses future scheduled ticks while allowing any in-flight ingestion to finish (`409` if scheduler is stopped). |
+| `POST` | `/scheduler/resume` | Resumes scheduled ticks and sets `next_run_time` cleanly in UTC (`409` if scheduler is stopped). |
+| `POST` | `/scheduler/stop` | Stops future scheduled runs gracefully (`shutdown(wait=False)`) without terminating an active ingestion task. |
+| `POST` | `/scheduler/run-now` | Executes manual ingestion through the same `execute_guarded_manual_ingestion` service & `asyncio.Lock` as `POST /ingestion/run` (`409 Conflict` if an ingestion is already active). |
+
+**PowerShell Examples:**
+```powershell
+Invoke-RestMethod -Method Get -Uri "http://127.0.0.1:8000/scheduler/status"
+Invoke-RestMethod -Method Post -Uri "http://127.0.0.1:8000/scheduler/pause"
+Invoke-RestMethod -Method Post -Uri "http://127.0.0.1:8000/scheduler/resume"
+Invoke-RestMethod -Method Post -Uri "http://127.0.0.1:8000/scheduler/run-now"
 ```

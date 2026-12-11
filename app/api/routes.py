@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import asyncio
 from typing import Optional
 
 from fastapi import APIRouter, Body, HTTPException, Request, status
@@ -98,18 +99,25 @@ async def generate_edition(
     opts = payload or EditionGenerateRequest()
 
     try:
-        with db_manager.session_scope() as session:
-            repo = NewsRepository(session)
-            generator = DigestGenerator()
-            persisted, _ = generator.generate_and_persist(
-                repo,
-                title=opts.title,
-                include_needs_review=opts.include_needs_review,
-            )
+        edition_lock: Optional[asyncio.Lock] = getattr(request.app.state, "edition_lock", None)
+        if edition_lock is None:
+            edition_lock = asyncio.Lock()
+            request.app.state.edition_lock = edition_lock
 
-        if settings.EDITION_OUTPUT_DIR:
-            out_dir = resolve_project_path(settings.EDITION_OUTPUT_DIR)
-            write_edition_files(persisted.edition, persisted.markdown, out_dir)
+        async with edition_lock:
+            with db_manager.session_scope() as session:
+                repo = NewsRepository(session)
+                generator = DigestGenerator()
+                persisted, _ = generator.generate_and_persist(
+                    repo,
+                    title=opts.title,
+                    include_needs_review=opts.include_needs_review,
+                    exclude_mock=not settings.is_mock_mode,
+                )
+
+            if settings.EDITION_OUTPUT_DIR:
+                out_dir = resolve_project_path(settings.EDITION_OUTPUT_DIR)
+                write_edition_files(persisted.edition, persisted.markdown, out_dir)
 
     except DatabaseConnectionError as exc:
         logger.error("Database failure during edition generation: %s", exc)

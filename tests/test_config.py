@@ -1,10 +1,11 @@
-"""Tests for centralized configuration, Qwen placeholder safety, and YAML source loading."""
+"""Tests for centralized configuration, Gemini API key security, and YAML source loading."""
 
 from __future__ import annotations
 
 import logging
 from pathlib import Path
 
+from pydantic import ValidationError
 import pytest
 
 from app.core.config import PROJECT_ROOT, Settings, get_settings, load_sources_config
@@ -26,8 +27,13 @@ def test_environment_configuration_loads_correctly(tmp_path: Path) -> None:
                 f'LOG_FILE="{(tmp_path / "test.log").as_posix()}"',
                 "HTTP_TIMEOUT=20.5",
                 "MAX_RETRIES=3",
-                'LLM_PROVIDER="qwen"',
+                'LLM_PROVIDER="gemini"',
                 "LLM_MOCK_MODE=true",
+                'GEMINI_MODEL="gemini-3.5-flash"',
+                "GEMINI_TIMEOUT=45.0",
+                "GEMINI_MAX_RETRIES=4",
+                "GEMINI_INPUT_COST_PER_1M_TOKENS=",
+                "GEMINI_OUTPUT_COST_PER_1M_TOKENS=0.40",
             ]
         ),
         encoding="utf-8",
@@ -39,29 +45,45 @@ def test_environment_configuration_loads_correctly(tmp_path: Path) -> None:
     assert settings.APP_ENV == "testing"
     assert settings.DEBUG is True
     assert settings.LOG_LEVEL == "DEBUG"
+    assert settings.GEMINI_INPUT_COST_PER_1M_TOKENS is None
+    assert settings.GEMINI_OUTPUT_COST_PER_1M_TOKENS == 0.40
     assert settings.HTTP_TIMEOUT == 20.5
     assert settings.MAX_RETRIES == 3
-    assert settings.LLM_PROVIDER == "qwen"
+    assert settings.LLM_PROVIDER == "gemini"
     assert settings.LLM_MOCK_MODE is True
+    assert settings.GEMINI_MODEL == "gemini-3.5-flash"
+    assert settings.GEMINI_TIMEOUT == 45.0
+    assert settings.GEMINI_MAX_RETRIES == 4
+    assert settings.INGESTION_SCHEDULER_ENABLED is True
+    assert settings.INGESTION_AUTO_START is True
+    assert settings.INGESTION_INTERVAL_MINUTES == 60
 
 
-def test_missing_qwen_credentials_do_not_prevent_startup_and_secrets_never_logged(
+def test_missing_gemini_credentials_do_not_prevent_startup_and_secrets_never_logged(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    for var in ("QWEN_API_KEY", "QWEN_BASE_URL", "QWEN_MODEL"):
+    for var in ("GEMINI_API_KEY", "GEMINI_MODEL", "LLM_PROVIDER", "LLM_MOCK_MODE"):
         monkeypatch.delenv(var, raising=False)
 
     settings = Settings(_env_file=None)
-    assert settings.QWEN_API_KEY is None
-    assert settings.QWEN_BASE_URL is None
-    assert settings.QWEN_MODEL is None
-    assert settings.has_qwen_api_key is False
+    assert settings.GEMINI_API_KEY is None
+    assert settings.GEMINI_MODEL == "gemini-3.5-flash"
+    assert settings.has_gemini_api_key is False
+    assert settings.is_mock_mode is True
 
-    # Verify secret redaction when a key is provided
-    secret_val = "sk-qwen-super-secret-value-999"
-    monkeypatch.setenv("QWEN_API_KEY", secret_val)
+    # Unsupported obsolete provider fails explicitly with clear validation error
+    with pytest.raises(ValidationError):
+        Settings(_env_file=None, LLM_PROVIDER="ollama")  # type: ignore[arg-type]
+
+    # Negative token pricing rates must be rejected
+    with pytest.raises(ValidationError):
+        Settings(_env_file=None, GEMINI_INPUT_COST_PER_1M_TOKENS=-0.1)
+
+    # Verify secret redaction when an API key is provided
+    secret_val = "AIzaSy-super-secret-value-999"
+    monkeypatch.setenv("GEMINI_API_KEY", secret_val)
     secret_settings = Settings(_env_file=None)
-    assert secret_settings.has_qwen_api_key is True
+    assert secret_settings.has_gemini_api_key is True
     assert secret_val not in str(secret_settings.safe_summary())
 
     log_path = tmp_path / "redaction.log"

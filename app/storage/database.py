@@ -62,10 +62,58 @@ class DatabaseManager:
                 f"Failed to configure database engine for {database_url!r}: {exc}"
             ) from exc
 
+    def _ensure_sqlite_table_columns(
+        self, table_name: str, required_columns: dict[str, str]
+    ) -> None:
+        """Safely apply additive ALTER TABLE column upgrades for an existing SQLite table."""
+        if not self.database_url.startswith("sqlite"):
+            return
+        with self.engine.begin() as conn:
+            existing = {
+                str(row[1])
+                for row in conn.execute(text(f"PRAGMA table_info({table_name})")).fetchall()
+            }
+            if not existing:
+                return
+            for col_name, col_ddl in required_columns.items():
+                if col_name not in existing:
+                    conn.execute(text(f"ALTER TABLE {table_name} ADD COLUMN {col_name} {col_ddl}"))
+
+    def _ensure_ingestion_run_columns(self) -> None:
+        """Add Phase 1 scheduler tracking columns to existing SQLite ingestion_runs tables safely."""
+        self._ensure_sqlite_table_columns(
+            "ingestion_runs",
+            {
+                "trigger_type": "VARCHAR(32) NOT NULL DEFAULT 'manual'",
+                "execution_status": "VARCHAR(32) NOT NULL DEFAULT 'success'",
+                "duration_seconds": "FLOAT NOT NULL DEFAULT 0.0",
+                "error_details": "TEXT",
+            },
+        )
+
+    def _ensure_extraction_run_columns(self) -> None:
+        """Add token usage and cost tracking columns to existing SQLite extraction_runs tables safely."""
+        self._ensure_sqlite_table_columns(
+            "extraction_runs",
+            {
+                "llm_calls": "INTEGER NOT NULL DEFAULT 0",
+                "input_tokens": "INTEGER NOT NULL DEFAULT 0",
+                "output_tokens": "INTEGER NOT NULL DEFAULT 0",
+                "total_tokens": "INTEGER NOT NULL DEFAULT 0",
+                "thoughts_tokens": "INTEGER NOT NULL DEFAULT 0",
+                "cached_tokens": "INTEGER NOT NULL DEFAULT 0",
+                "estimated_cost_usd": "FLOAT",
+                "usage_source": "VARCHAR(32) NOT NULL DEFAULT 'unavailable'",
+                "duration_seconds": "FLOAT NOT NULL DEFAULT 0.0",
+            },
+        )
+
     def init_db(self) -> None:
-        """Create all Phase 1 tables if they do not already exist."""
+        """Create all tables and ensure additive SQLite column upgrades exist."""
         try:
             Base.metadata.create_all(bind=self.engine)
+            self._ensure_ingestion_run_columns()
+            self._ensure_extraction_run_columns()
             logger.info("SQLite database initialized successfully (%s)", self.database_url)
         except SQLAlchemyError as exc:
             logger.error("Failed to initialize database: %s", exc)

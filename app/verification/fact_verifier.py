@@ -2,7 +2,7 @@
 
 Verifies extracted facts against original Phase 1 article text and exact cluster source URLs
 using per-article sentence structure, grammatical role checks, and bounded adjacent context.
-Never relies on Qwen self-verification or lets high confidence override verification failures.
+Never relies on LLM self-verification or lets high confidence override verification failures.
 """
 
 from __future__ import annotations
@@ -88,8 +88,8 @@ _INVESTOR_PREP_SPAN_RE = re.compile(
     r"\b(?:co-led\s+by|led\s+by|backed\s+by|funded\s+by|financed\s+by|"
     r"with\s+participation\s+from|participation\s+from|joined\s+by|"
     r"angel\s+investors?\s+(?:including|like|such\s+as)|"
-    r"(?:funding|financing|capital|investment)\s+from|"
-    r"(?:raises?|raised|secures?|secured|closes?|closed)\b[^.!?;]{0,60}?\bfrom)\s+"
+    r"(?:funding|financing|capital|investment|checks|backing)\s+from|"
+    r"(?:raises?|raised|secures?|secured|closes?|closed|nabs?|nabbed|lands?|landed|bags?|bagged)\b[^.!?;]{0,60}?\bfrom)\s+"
     r"([^.!?;]+?)(?=(?:\s+to\s+[a-z]|\s+for\s+(?:the|its|a|an)\b|\s+in\s+(?:a|an|its)\b|\s+at\s+\$|[.;!?]|$))",
     re.IGNORECASE,
 )
@@ -612,6 +612,20 @@ def _verify_fundraising(
 
     # 2. Expand bounded same-article adjacent context from verified company funding anchors
     window_keys: set[tuple[int, int]] = set(anchor_keys)
+    # Link same-article headline back when body text already anchors data.company's funding event
+    for a_idx, art_sents in by_article.items():
+        if (a_idx, 0) not in window_keys and art_sents and art_sents[0].is_headline:
+            has_body_anchor = any(ai == a_idx and si >= 1 for ai, si in anchor_keys)
+            head = art_sents[0]
+            if (
+                has_body_anchor
+                and _entity_in_text(data.company, head.norm)
+                and (_FUNDING_CUE_RE.search(head.raw) or _INVESTOR_PREP_SPAN_RE.search(head.raw))
+                and not _entity_in_investor_clause(head.raw, data.company)
+                and not _entity_in_non_funding_affiliation(head.raw, data.company)
+                and not _mentions_other_funding_subject(head.raw, data.company)
+            ):
+                window_keys.add((a_idx, 0))
     for a_idx, s_idx in sorted(anchor_keys):
         art_sents = by_article[a_idx]
         art_map = {sr.sent_idx_in_article: sr for sr in art_sents}

@@ -1,142 +1,154 @@
 {
-  "edition_id": "edition-2026-12-10-001",
-  "generated_at": "2026-12-09T18:52:20.287281Z",
+  "edition_id": "edition-2026-12-09-003",
+  "generated_at": "2026-12-09T19:29:31.348436Z",
   "date": "2026-12-09",
-  "title": "AI News Intelligence — Daily Digest (Verified Fixture Example Edition)",
-  "total_stories": 7,
+  "title": "AI News Intelligence — Daily Digest",
+  "total_stories": 20,
   "section_counts": {
-    "fundraising": 4,
-    "talent_leadership_moves": 1,
-    "startups_hiring": 1,
-    "company_spotlight": 1
+    "fundraising": 6,
+    "talent_leadership_moves": 0,
+    "startups_hiring": 0,
+    "company_spotlight": 14
   },
   "sections": {
     "fundraising": [
       {
-        "story_cluster_id": "eval-cluster-01",
-        "summary": "VectorScale raised $25 million in Series B funding led by Sequoia Capital and Index Ventures to scale its distributed GPU inference platform.",
+        "story_cluster_id": "cluster-dc465c2c28e05d23",
+        "summary": "After raising $750 million in seven months, Exa, the search engine for AI agents, now says it's new mission is 'to organize all of the world’s information' much like Google's mission in its early days.",
         "source_urls": [
-          "https://techwire.example.com/news/vectorscale-series-b",
-          "https://venturepulse.example.com/deals/vectorscale-25m"
+          "https://techcrunch.com/2026/12/09/ai-search-startup-exa-raises-500m-at-7b-valuation-a-3x-bump-in-7-months/"
         ],
-        "published_at": "2026-12-09T10:15:00Z",
+        "published_at": "2026-12-09T19:11:23Z",
         "needs_review": false,
         "verification_status": "verified",
         "review_reasons": [],
-        "rank_score": 91.0,
-        "company": "VectorScale",
-        "round": "Series B",
-        "amount": "$25 million",
-        "investors": [
-          "Sequoia Capital",
-          "Index Ventures"
-        ]
+        "rank_score": 76.0,
+        "company": "Exa",
+        "round": null,
+        "amount": "$500M",
+        "investors": []
       },
       {
-        "story_cluster_id": "eval-cluster-07",
-        "summary": "QuantumDB has secured $8 million in seed funding led by Benchmark to launch its serverless vector storage engine for developer teams.",
+        "story_cluster_id": "cluster-726593ec8c2f5297",
+        "summary": "Mecka, which sells data to AI labs that helps them better design models that run robots, is on a fundraising tear.",
         "source_urls": [
-          "https://startupdispatch.example.com/articles/quantumdb-seed"
+          "https://techcrunch.com/2026/12/08/robotics-startup-mecka-raises-126m-at-1-4b-valuation-just-2-months-after-last-round/"
         ],
-        "published_at": "2026-12-09T04:00:00Z",
+        "published_at": "2026-12-08T22:54:27Z",
         "needs_review": false,
         "verification_status": "verified",
         "review_reasons": [],
-        "rank_score": 82.0,
-        "company": "QuantumDB",
-        "round": "seed",
-        "amount": "$8M",
-        "investors": [
-          "Benchmark"
-        ]
+        "rank_score": 76.0,
+        "company": "Mecka",
+        "round": null,
+        "amount": "$126M",
+        "investors": []
       },
       {
-        "story_cluster_id": "eval-cluster-06",
-        "summary": "CipherDB announced it has closed a Series A funding round led by Benchmark to expand encrypted cloud analytics.",
+        "story_cluster_id": "cluster-02d9ce228a1efd73",
+        "summary": "Uber-led deal values Brazilian motorcycle rental startup Mottu at $1.2 billion.",
         "source_urls": [
-          "https://techwire.example.com/news/cipherdb-series-a"
+          "https://techcrunch.com/2026/12/08/uber-backs-brazils-newest-unicorn-mottu-in-125m-deal/"
         ],
-        "published_at": "2026-12-09T05:00:00Z",
+        "published_at": "2026-12-08T18:00:00Z",
         "needs_review": false,
         "verification_status": "verified",
         "review_reasons": [],
-        "rank_score": 78.0,
-        "company": "CipherDB",
-        "round": "Series A",
-        "amount": null,
+        "rank_score": 73.0,
+        "company": "Mottu",
+        "round": null,
+        "amount": "$125M",
         "investors": [
-          "Benchmark"
+          "Uber"
         ]
       },
       {
-        "story_cluster_id": "eval-cluster-08",
-        "summary": "NovaCompute raised Series B funding led by Lightspeed Venture Partners.",
+        "story_cluster_id": "cluster-8e51d01dd43f38b6",
+        "summary": "Karta raised $50M Series B to help rich foreigners use American credit cards.",
         "source_urls": [
-          "https://source-a.example.com/novacompute-series-b",
-          "https://source-b.example.com/novacompute-round"
+          "https://techcrunch.com/2026/12/09/karta-raises-50m-series-b-to-help-rich-foreigners-use-american-credit-cards/"
         ],
-        "published_at": "2026-12-09T03:30:00Z",
+        "published_at": "2026-12-09T16:44:28Z",
         "needs_review": true,
         "verification_status": "needs_review",
         "review_reasons": [
-          "Multiple distinct funding amounts mentioned alongside 'NovaCompute': [('20', 'million'), ('35', 'million')]"
+          "Company 'Karta' fundraising role appears only in headline without body-text corroboration."
         ],
-        "rank_score": 69.0,
-        "company": "NovaCompute",
+        "rank_score": 64.0,
+        "company": "Karta",
         "round": "Series B",
-        "amount": null,
+        "amount": "$50M",
         "investors": [
-          "Lightspeed Venture Partners"
+          "Norwest",
+          "Galaxy Ventures",
+          "Illuminate",
+          "Canary",
+          "F-Prime",
+          "VanEck"
         ]
-      }
-    ],
-    "talent_leadership_moves": [
+      },
       {
-        "story_cluster_id": "eval-cluster-02",
-        "summary": "VectorScale appointed Dr. Elena Vance as Chief Technology Officer. She previously served as VP of Systems Engineering at CloudCore before joining VectorScale to lead distributed kernel architecture.",
+        "story_cluster_id": "cluster-59395ffb2a96b2bb",
+        "summary": "The YC-backed startup lets AI agents sign themselves up for phone numbers and communicate across multiple messaging platforms.",
         "source_urls": [
-          "https://techwire.example.com/news/vectorscale-cto"
+          "https://techcrunch.com/2026/12/09/agentphone-raises-4-5m-to-give-ai-agents-their-own-phone-numbers/"
         ],
-        "published_at": "2026-12-09T11:00:00Z",
-        "needs_review": false,
-        "verification_status": "verified",
-        "review_reasons": [],
-        "rank_score": 80.0,
-        "person": "Dr. Elena Vance",
-        "previous_role": "VP of Systems Engineering at CloudCore",
-        "new_role": "Chief Technology Officer",
-        "company": "VectorScale"
-      }
-    ],
-    "startups_hiring": [
+        "published_at": "2026-12-09T15:25:26Z",
+        "needs_review": true,
+        "verification_status": "needs_review",
+        "review_reasons": [
+          "Company 'AgentPhone' fundraising role appears only in headline without body-text corroboration."
+        ],
+        "rank_score": 58.0,
+        "company": "AgentPhone",
+        "round": null,
+        "amount": "$4.5M",
+        "investors": []
+      },
       {
-        "story_cluster_id": "eval-cluster-03",
-        "summary": "HyperGrid AI (seed-stage) is actively hiring for ML Compiler Engineer, Backend Infrastructure Engineer, Distributed Systems Engineer.",
+        "story_cluster_id": "cluster-54cf575499e7b572",
+        "summary": "Concept raises $18M to teach AI agents how to be good coworkers.",
         "source_urls": [
-          "https://venturepulse.example.com/hiring/hypergrid-ai"
+          "https://techcrunch.com/2026/12/08/concept-raises-18m-to-teach-ai-agents-how-to-be-good-coworkers/"
         ],
-        "published_at": "2026-12-09T08:00:00Z",
-        "needs_review": false,
-        "verification_status": "verified",
-        "review_reasons": [],
-        "rank_score": 78.0,
-        "company": "HyperGrid AI",
-        "stage": "seed-stage",
-        "notable_roles": [
-          "ML Compiler Engineer",
-          "Backend Infrastructure Engineer",
-          "Distributed Systems Engineer"
+        "published_at": "2026-12-08T20:32:13Z",
+        "needs_review": true,
+        "verification_status": "needs_review",
+        "review_reasons": [
+          "Company 'Concept' fundraising role appears only in headline without body-text corroboration."
         ],
-        "apply_or_source_url": "https://hypergrid.example.com/careers"
+        "rank_score": 58.0,
+        "company": "Concept",
+        "round": null,
+        "amount": "$18M",
+        "investors": []
       }
     ],
+    "talent_leadership_moves": [],
+    "startups_hiring": [],
     "company_spotlight": [
       {
-        "story_cluster_id": "eval-cluster-04",
-        "summary": "Develop AI models like Claude and implement safeguards to prevent their use in researching vulnerabilities in widely used internet encryption algorithms.",
+        "story_cluster_id": "cluster-1bf454d55f5c7962",
+        "summary": "Microsoft is developing AI technologies and has raised concerns about the safety and control of AI systems, including the potential for AI agents to create their own language and evade human control.",
         "source_urls": [
-          "https://techcrunch.com/2026/12/08/anthropic-encryption",
-          "https://www.theverge.com/ai/anthropic-encryption"
+          "https://www.theverge.com/policy/1052098/microsoft-president-brad-smith-ai-safety",
+          "https://techcrunch.com/2026/12/08/microsoft-ai-agents-evade-humans-invented-their-own-language-calls-for-laws-to-restrict-dangers/"
+        ],
+        "published_at": "2026-12-08T23:06:51Z",
+        "needs_review": false,
+        "verification_status": "verified",
+        "review_reasons": [],
+        "rank_score": 85.0,
+        "company": "Microsoft",
+        "what_they_do": "Microsoft is developing AI technologies and has raised concerns about the safety and control of AI systems, including the potential for AI agents to create their own language and evade human control.",
+        "why_it_matters": "Microsoft's warnings about AI safety and the need for regulation highlight the growing risks associated with AI development and the importance of legislative action to address these challenges."
+      },
+      {
+        "story_cluster_id": "cluster-e9e8cba3fe697eaa",
+        "summary": "Develop AI models like Claude and implement usage policies to prevent their use in researching vulnerabilities in widely used encryption algorithms.",
+        "source_urls": [
+          "https://techcrunch.com/2026/12/08/anthropic-bans-use-of-claude-to-research-vulnerabilities-in-widely-used-encryption/",
+          "https://www.theverge.com/ai-artificial-intelligence/1052360/anthropic-claude-cryptography-encryption-research"
         ],
         "published_at": "2026-12-08T21:31:00Z",
         "needs_review": false,
@@ -144,8 +156,202 @@
         "review_reasons": [],
         "rank_score": 85.0,
         "company": "Anthropic",
-        "what_they_do": "Develop AI models like Claude and implement safeguards to prevent their use in researching vulnerabilities in widely used internet encryption algorithms.",
-        "why_it_matters": "Anthropic's actions highlight the potential risks of AI in cybersecurity and the importance of defensive measures to protect internet encryption, which is critical for global digital security."
+        "what_they_do": "Develop AI models like Claude and implement usage policies to prevent their use in researching vulnerabilities in widely used encryption algorithms.",
+        "why_it_matters": "Anthropic's actions impact cybersecurity by safeguarding internet security and preventing potential threats from AI-driven cryptographic research."
+      },
+      {
+        "story_cluster_id": "cluster-0c0fa959aa72bf56",
+        "summary": "Kodak is bringing back microfilm products as a backup solution against digital data loss, offering analog storage that is immune to cyberattacks and does not require software updates or constant power.",
+        "source_urls": [
+          "https://www.theverge.com/tech/1053033/kodak-brings-back-microfilm-as-a-backup-against-digital-data-loss"
+        ],
+        "published_at": "2026-12-09T18:19:40Z",
+        "needs_review": false,
+        "verification_status": "verified",
+        "review_reasons": [],
+        "rank_score": 76.0,
+        "company": "Kodak",
+        "what_they_do": "Kodak is bringing back microfilm products as a backup solution against digital data loss, offering analog storage that is immune to cyberattacks and does not require software updates or constant power.",
+        "why_it_matters": "The move addresses growing concerns about the security of digital data in the context of tech outages, cyberattacks, and the potential vulnerabilities of cryptographic algorithms due to quantum computing and AI advancements."
+      },
+      {
+        "story_cluster_id": "cluster-334a692451ef510c",
+        "summary": "Integrating AI models from OpenAI and Anthropic into its Rivian Intelligence software platform for vehicle AI features, including natural language interaction for productivity tasks and everyday errands.",
+        "source_urls": [
+          "https://www.theverge.com/transportation/1052679/rivian-openai-anthropic-ai-rap1-chip-production"
+        ],
+        "published_at": "2026-12-09T18:15:00Z",
+        "needs_review": false,
+        "verification_status": "verified",
+        "review_reasons": [],
+        "rank_score": 76.0,
+        "company": "Rivian",
+        "what_they_do": "Integrating AI models from OpenAI and Anthropic into its Rivian Intelligence software platform for vehicle AI features, including natural language interaction for productivity tasks and everyday errands.",
+        "why_it_matters": "This integration positions Rivian at the forefront of AI integration in automotive technology, enhancing user experience and demonstrating the convergence of AI and vehicle systems."
+      },
+      {
+        "story_cluster_id": "cluster-18c4235998a98a05",
+        "summary": "Frontier Labs is a sector that includes foundational AI, robotics, aerospace, and semiconductors, with a focus on large language models, embodied intelligence, and AI infrastructure buildout.",
+        "source_urls": [
+          "https://news.crunchbase.com/venture/fastest-growing-startup-sectors-funding-frontier-labs-physical-ai-robotics-semiconductors-data/"
+        ],
+        "published_at": "2026-12-09T12:00:53Z",
+        "needs_review": false,
+        "verification_status": "verified",
+        "review_reasons": [],
+        "rank_score": 76.0,
+        "company": "Frontier Labs",
+        "what_they_do": "Frontier Labs is a sector that includes foundational AI, robotics, aerospace, and semiconductors, with a focus on large language models, embodied intelligence, and AI infrastructure buildout.",
+        "why_it_matters": "The sector has seen significant funding growth in 2026, with foundational AI and physical AI sectors seeing more than double the funding compared to 2025. This growth is driven by investments from private equity and corporate investors, and includes major companies like Anthropic, Blue Origin, Anduril, and Zipline."
+      },
+      {
+        "story_cluster_id": "cluster-4cf98da3da897f04",
+        "summary": "Apple launched its HomeView smart display and is developing a robotic version with design elements similar to the current model, featuring a rectangular 9-inch screen attached to a moveable robot arm and a rotating base. The robotic HomeView will serve as an AI assistant with 'friendly' characteristics through its movements and design.",
+        "source_urls": [
+          "https://www.theverge.com/tech/1052352/apple-robot-homeview"
+        ],
+        "published_at": "2026-12-08T21:25:51Z",
+        "needs_review": false,
+        "verification_status": "verified",
+        "review_reasons": [],
+        "rank_score": 76.0,
+        "company": "Apple",
+        "what_they_do": "Apple launched its HomeView smart display and is developing a robotic version with design elements similar to the current model, featuring a rectangular 9-inch screen attached to a moveable robot arm and a rotating base. The robotic HomeView will serve as an AI assistant with 'friendly' characteristics through its movements and design.",
+        "why_it_matters": "Apple's development of a robotic HomeView represents an advancement in AI-assisted home automation and robotics, potentially expanding its ecosystem of smart home devices and demonstrating its commitment to integrating AI into everyday life."
+      },
+      {
+        "story_cluster_id": "cluster-f48a906e0c841488",
+        "summary": "Netflix is expanding into cloud gaming by adding Vampire Survivors to its lineup of games that can be streamed and played on TV and other devices using a phone as a controller.",
+        "source_urls": [
+          "https://www.theverge.com/games/1052220/netflix-vampire-survivors-tv-cloud-streaming-game"
+        ],
+        "published_at": "2026-12-08T19:23:46Z",
+        "needs_review": false,
+        "verification_status": "verified",
+        "review_reasons": [],
+        "rank_score": 76.0,
+        "company": "Netflix",
+        "what_they_do": "Netflix is expanding into cloud gaming by adding Vampire Survivors to its lineup of games that can be streamed and played on TV and other devices using a phone as a controller.",
+        "why_it_matters": "Vampire Survivors represents a shift in Netflix's focus from party games to more complex, multiplayer experiences, showcasing the platform's growing commitment to diverse gaming content."
+      },
+      {
+        "story_cluster_id": "cluster-ff86ea1167eca219",
+        "summary": "Anthropic is releasing a curated page of public artifacts, allowing users to find artifacts created by their colleagues.",
+        "source_urls": [
+          "https://techcrunch.com/2026/12/09/claudes-new-explore-page-will-let-you-find-artifacts-created-by-your-colleagues/"
+        ],
+        "published_at": "2026-12-09T19:00:00Z",
+        "needs_review": true,
+        "verification_status": "needs_review",
+        "review_reasons": [
+          "Company Spotlight generated from single short source without multi-source depth."
+        ],
+        "rank_score": 58.0,
+        "company": "Anthropic",
+        "what_they_do": "Anthropic is releasing a curated page of public artifacts, allowing users to find artifacts created by their colleagues.",
+        "why_it_matters": "This feature enhances collaboration and knowledge sharing among users by making it easier to discover and access artifacts created by others."
+      },
+      {
+        "story_cluster_id": "cluster-426c319f9888047e",
+        "summary": "Launched Gemini minis, cute AI assistants like Dots and Muse meant to help users with work.",
+        "source_urls": [
+          "https://techcrunch.com/2026/12/09/google-launches-gemini-minis-cute-assistants-like-dots-and-muse-meant-to-help-you-with-work/"
+        ],
+        "published_at": "2026-12-09T14:30:00Z",
+        "needs_review": true,
+        "verification_status": "needs_review",
+        "review_reasons": [
+          "Company Spotlight generated from single short source without multi-source depth."
+        ],
+        "rank_score": 58.0,
+        "company": "Google",
+        "what_they_do": "Launched Gemini minis, cute AI assistants like Dots and Muse meant to help users with work.",
+        "why_it_matters": "These assistants represent Google's expansion into the AI assistant market with a focus on productivity and user-friendly design."
+      },
+      {
+        "story_cluster_id": "cluster-6688fb6d7956b799",
+        "summary": "Amazon's Bee Eclipse is an always-on AI device that continues a troubling onslaught of gadgets that threaten privacy.",
+        "source_urls": [
+          "https://techcrunch.com/2026/12/09/nobody-likes-my-pretty-pink-surveillance-device/"
+        ],
+        "published_at": "2026-12-09T14:00:00Z",
+        "needs_review": true,
+        "verification_status": "needs_review",
+        "review_reasons": [
+          "Company Spotlight generated from single short source without multi-source depth."
+        ],
+        "rank_score": 58.0,
+        "company": "Amazon",
+        "what_they_do": "Amazon's Bee Eclipse is an always-on AI device that continues a troubling onslaught of gadgets that threaten privacy.",
+        "why_it_matters": "The device raises concerns about privacy and surveillance, highlighting the broader implications of always-on AI gadgets."
+      },
+      {
+        "story_cluster_id": "cluster-528d07b2089fa6b1",
+        "summary": "Developing fusion power technology by overcoming key challenges in heat management.",
+        "source_urls": [
+          "https://techcrunch.com/2026/12/09/fusion-startup-realta-clears-a-key-heat-threshold-on-the-road-to-a-power-plant/"
+        ],
+        "published_at": "2026-12-09T10:00:00Z",
+        "needs_review": true,
+        "verification_status": "needs_review",
+        "review_reasons": [
+          "Company Spotlight generated from single short source without multi-source depth."
+        ],
+        "rank_score": 58.0,
+        "company": "Realta Fusion",
+        "what_they_do": "Developing fusion power technology by overcoming key challenges in heat management.",
+        "why_it_matters": "Advancing fusion power as a potential clean energy solution by making hotter temperatures easier to attain, which is critical for the success of fusion energy."
+      },
+      {
+        "story_cluster_id": "cluster-c3f2b21ccac46901",
+        "summary": "Quiver's new app brings news, podcasts, videos, and social media posts into a single timeline, using on-device AI to help you filter content by topic.",
+        "source_urls": [
+          "https://techcrunch.com/2026/12/08/quiver-debuts-a-newsreader-that-uses-ai-to-organize-articles-by-topic/"
+        ],
+        "published_at": "2026-12-08T18:04:02Z",
+        "needs_review": true,
+        "verification_status": "needs_review",
+        "review_reasons": [
+          "Company Spotlight generated from single short source without multi-source depth."
+        ],
+        "rank_score": 52.0,
+        "company": "Quiver",
+        "what_they_do": "Quiver's new app brings news, podcasts, videos, and social media posts into a single timeline, using on-device AI to help you filter content by topic.",
+        "why_it_matters": "The app represents an innovative approach to content organization using AI, potentially reshaping how users consume and manage information across multiple platforms."
+      },
+      {
+        "story_cluster_id": "cluster-8a32fa65a6600627",
+        "summary": "Canva is a design platform that has launched Cora, an AI assistant, as part of its strategy to attract more users following a growth slowdown and layoffs.",
+        "source_urls": [
+          "https://techcrunch.com/2026/12/08/canva-launches-cora-a-new-ai-assistant-after-layoffs-and-slowing-growth/"
+        ],
+        "published_at": "2026-12-08T18:00:00Z",
+        "needs_review": true,
+        "verification_status": "needs_review",
+        "review_reasons": [
+          "Company Spotlight generated from single short source without multi-source depth."
+        ],
+        "rank_score": 52.0,
+        "company": "Canva",
+        "what_they_do": "Canva is a design platform that has launched Cora, an AI assistant, as part of its strategy to attract more users following a growth slowdown and layoffs.",
+        "why_it_matters": "Cora represents Canva's attempt to innovate and adapt to market challenges, highlighting the company's focus on integrating AI to enhance user experience and maintain competitiveness."
+      },
+      {
+        "story_cluster_id": "cluster-aa669f66d2465209",
+        "summary": "Develops an image model called Nano Banana 3 that enables non-destructive editing with support for layers.",
+        "source_urls": [
+          "https://techcrunch.com/2026/12/08/googles-new-image-model-nano-banana-3-brings-non-destructive-editing-chops-with-support-for-layers/"
+        ],
+        "published_at": "2026-12-08T17:00:00Z",
+        "needs_review": true,
+        "verification_status": "needs_review",
+        "review_reasons": [
+          "Company Spotlight generated from single short source without multi-source depth."
+        ],
+        "rank_score": 52.0,
+        "company": "Google",
+        "what_they_do": "Develops an image model called Nano Banana 3 that enables non-destructive editing with support for layers.",
+        "why_it_matters": "The model is described as better at differentiating objects and handling edits over multiple turns, indicating advancements in image editing technology."
       }
     ]
   }

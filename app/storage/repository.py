@@ -20,7 +20,12 @@ from app.extraction.schemas import (
     VerificationResult,
 )
 from app.schemas.article import ArticleRecord, parse_datetime_to_utc
-from app.schemas.edition import EditionDocument, PersistedEdition
+from app.schemas.edition import (
+    EditionDocument,
+    EditionSectionCounts,
+    EditionSummary,
+    PersistedEdition,
+)
 from app.schemas.story import IngestionRunSummary, SourceFetchStats, StoryCluster
 from app.storage.models import (
     ArticleORM,
@@ -276,28 +281,59 @@ class NewsRepository:
         return result
 
     def save_run_summary(self, summary: IngestionRunSummary) -> IngestionRunORM:
-        """Persist a pipeline execution summary for auditing."""
-        row = IngestionRunORM(
-            run_id=summary.run_id,
-            started_at=summary.started_at,
-            completed_at=summary.completed_at,
-            total_sources_configured=summary.total_sources_configured,
-            sources_enabled=summary.sources_enabled,
-            sources_succeeded=summary.sources_succeeded,
-            sources_failed=summary.sources_failed,
-            total_items_fetched=summary.total_items_fetched,
-            valid_articles=summary.valid_articles,
-            invalid_articles=summary.invalid_articles,
-            duplicate_articles_identified=summary.duplicate_articles_identified,
-            duplicate_groups_merged=summary.duplicate_groups_merged,
-            story_clusters_created=summary.story_clusters_created,
-            articles_saved=summary.articles_saved,
-            clusters_saved=summary.clusters_saved,
-            source_results_json=json.dumps([s.model_dump(mode="json") for s in summary.source_results]),
+        """Persist or update a pipeline execution summary idempotently by run_id."""
+        serialized_sources = json.dumps([s.model_dump(mode="json") for s in summary.source_results])
+        existing = self.session.scalar(
+            select(IngestionRunORM).where(IngestionRunORM.run_id == summary.run_id)
         )
-        self.session.add(row)
+        if existing is None:
+            row = IngestionRunORM(
+                run_id=summary.run_id,
+                trigger_type=summary.trigger_type,
+                execution_status=summary.execution_status,
+                started_at=summary.started_at,
+                completed_at=summary.completed_at,
+                duration_seconds=summary.duration_seconds,
+                total_sources_configured=summary.total_sources_configured,
+                sources_enabled=summary.sources_enabled,
+                sources_succeeded=summary.sources_succeeded,
+                sources_failed=summary.sources_failed,
+                total_items_fetched=summary.total_items_fetched,
+                valid_articles=summary.valid_articles,
+                invalid_articles=summary.invalid_articles,
+                duplicate_articles_identified=summary.duplicate_articles_identified,
+                duplicate_groups_merged=summary.duplicate_groups_merged,
+                story_clusters_created=summary.story_clusters_created,
+                articles_saved=summary.articles_saved,
+                clusters_saved=summary.clusters_saved,
+                error_details=summary.error_details,
+                source_results_json=serialized_sources,
+            )
+            self.session.add(row)
+            self.session.flush()
+            return row
+
+        existing.trigger_type = summary.trigger_type
+        existing.execution_status = summary.execution_status
+        existing.started_at = summary.started_at
+        existing.completed_at = summary.completed_at
+        existing.duration_seconds = summary.duration_seconds
+        existing.total_sources_configured = summary.total_sources_configured
+        existing.sources_enabled = summary.sources_enabled
+        existing.sources_succeeded = summary.sources_succeeded
+        existing.sources_failed = summary.sources_failed
+        existing.total_items_fetched = summary.total_items_fetched
+        existing.valid_articles = summary.valid_articles
+        existing.invalid_articles = summary.invalid_articles
+        existing.duplicate_articles_identified = summary.duplicate_articles_identified
+        existing.duplicate_groups_merged = summary.duplicate_groups_merged
+        existing.story_clusters_created = summary.story_clusters_created
+        existing.articles_saved = summary.articles_saved
+        existing.clusters_saved = summary.clusters_saved
+        existing.error_details = summary.error_details
+        existing.source_results_json = serialized_sources
         self.session.flush()
-        return row
+        return existing
 
     def get_article(self, normalized_url: str, source_name: Optional[str] = None) -> Optional[ArticleRecord]:
         """Retrieve an article by normalized URL (and optionally source_name)."""
@@ -349,17 +385,37 @@ class NewsRepository:
         return int(self.session.scalar(select(func.count(StoryClusterORM.id))) or 0)
 
     def list_runs(self, limit: int = 20) -> list[IngestionRunSummary]:
-        """Return recent ingestion run summaries."""
-        stmt = select(IngestionRunORM).order_by(IngestionRunORM.started_at.desc()).limit(limit)
+        """Return recent ingestion run summaries ordered newest first."""
+        stmt = (
+            select(IngestionRunORM)
+            .order_by(IngestionRunORM.started_at.desc(), IngestionRunORM.id.desc())
+            .limit(limit)
+        )
         rows = self.session.scalars(stmt).all()
         summaries: list[IngestionRunSummary] = []
         for row in rows:
             raw_sources = json.loads(row.source_results_json or "[]")
+            started_utc = _ensure_utc(row.started_at) or row.started_at
+            completed_utc = _ensure_utc(row.completed_at) or row.completed_at
+            computed_dur = (
+                row.duration_seconds
+                if getattr(row, "duration_seconds", None) is not None and row.duration_seconds > 0
+                else max(0.0, (completed_utc - started_utc).total_seconds())
+            )
             summaries.append(
                 IngestionRunSummary(
                     run_id=row.run_id,
-                    started_at=_ensure_utc(row.started_at) or row.started_at,
-                    completed_at=_ensure_utc(row.completed_at) or row.completed_at,
+                    trigger_type=(
+                        row.trigger_type if row.trigger_type in {"manual", "scheduled"} else "manual"
+                    ),
+                    execution_status=(
+                        row.execution_status
+                        if row.execution_status in {"running", "success", "partial_success", "failed"}
+                        else "success"
+                    ),
+                    started_at=started_utc,
+                    completed_at=completed_utc,
+                    duration_seconds=round(float(computed_dur), 3),
                     total_sources_configured=row.total_sources_configured,
                     sources_enabled=row.sources_enabled,
                     sources_succeeded=row.sources_succeeded,
@@ -372,6 +428,7 @@ class NewsRepository:
                     story_clusters_created=row.story_clusters_created,
                     articles_saved=row.articles_saved,
                     clusters_saved=row.clusters_saved,
+                    error_details=row.error_details,
                     source_results=[SourceFetchStats.model_validate(s) for s in raw_sources],
                 )
             )
@@ -521,6 +578,15 @@ class NewsRepository:
             verified_count=summary.verified_count,
             needs_review_count=summary.needs_review_count,
             category_counts_json=json.dumps(summary.category_counts),
+            llm_calls=summary.llm_calls,
+            input_tokens=summary.input_tokens,
+            output_tokens=summary.output_tokens,
+            total_tokens=summary.total_tokens,
+            thoughts_tokens=summary.thoughts_tokens,
+            cached_tokens=summary.cached_tokens,
+            estimated_cost_usd=summary.estimated_cost_usd,
+            usage_source=summary.usage_source,
+            duration_seconds=summary.duration_seconds,
         )
         self.session.add(row)
         self.session.flush()
@@ -528,27 +594,50 @@ class NewsRepository:
 
     def list_extraction_runs(self, limit: int = 20) -> list[ExtractionRunSummary]:
         """List recent Phase 2 extraction execution summaries."""
-        stmt = select(ExtractionRunORM).order_by(ExtractionRunORM.started_at.desc()).limit(limit)
+        stmt = (
+            select(ExtractionRunORM)
+            .order_by(ExtractionRunORM.started_at.desc(), ExtractionRunORM.id.desc())
+            .limit(limit)
+        )
         rows = self.session.scalars(stmt).all()
-        return [
-            ExtractionRunSummary(
-                run_id=row.run_id,
-                started_at=_ensure_utc(row.started_at) or row.started_at,
-                completed_at=_ensure_utc(row.completed_at) or row.completed_at,
-                model_name=row.model_name,
-                mock_mode=row.mock_mode,
-                total_clusters_available=row.total_clusters_available,
-                clusters_processed=row.clusters_processed,
-                clusters_skipped_cached=row.clusters_skipped_cached,
-                irrelevant_clusters_filtered=row.irrelevant_clusters_filtered,
-                extracted_count=row.extracted_count,
-                failed_count=row.failed_count,
-                verified_count=row.verified_count,
-                needs_review_count=row.needs_review_count,
-                category_counts=json.loads(row.category_counts_json or "{}"),
+        summaries: list[ExtractionRunSummary] = []
+        valid_sources = {"api_metadata", "estimated", "mock_zero", "unavailable"}
+        for row in rows:
+            started = _ensure_utc(row.started_at) or row.started_at
+            completed = _ensure_utc(row.completed_at) or row.completed_at
+            duration = float(getattr(row, "duration_seconds", 0.0) or 0.0)
+            if duration == 0.0 and completed > started:
+                duration = round(max(0.0, (completed - started).total_seconds()), 3)
+            raw_source = getattr(row, "usage_source", "unavailable") or "unavailable"
+            usage_source = raw_source if raw_source in valid_sources else "unavailable"
+            summaries.append(
+                ExtractionRunSummary(
+                    run_id=row.run_id,
+                    started_at=started,
+                    completed_at=completed,
+                    model_name=row.model_name,
+                    mock_mode=row.mock_mode,
+                    total_clusters_available=row.total_clusters_available,
+                    clusters_processed=row.clusters_processed,
+                    clusters_skipped_cached=row.clusters_skipped_cached,
+                    irrelevant_clusters_filtered=row.irrelevant_clusters_filtered,
+                    extracted_count=row.extracted_count,
+                    failed_count=row.failed_count,
+                    verified_count=row.verified_count,
+                    needs_review_count=row.needs_review_count,
+                    category_counts=json.loads(row.category_counts_json or "{}"),
+                    llm_calls=int(getattr(row, "llm_calls", 0) or 0),
+                    input_tokens=int(getattr(row, "input_tokens", 0) or 0),
+                    output_tokens=int(getattr(row, "output_tokens", 0) or 0),
+                    total_tokens=int(getattr(row, "total_tokens", 0) or 0),
+                    thoughts_tokens=int(getattr(row, "thoughts_tokens", 0) or 0),
+                    cached_tokens=int(getattr(row, "cached_tokens", 0) or 0),
+                    estimated_cost_usd=getattr(row, "estimated_cost_usd", None),
+                    usage_source=usage_source,  # type: ignore[arg-type]
+                    duration_seconds=duration,
+                )
             )
-            for row in rows
-        ]
+        return summaries
 
     @staticmethod
     def _orm_to_edition(row: EditionORM) -> PersistedEdition:
@@ -608,3 +697,37 @@ class NewsRepository:
     def count_editions(self) -> int:
         """Return total number of stored Phase 3 editions."""
         return int(self.session.scalar(select(func.count(EditionORM.id))) or 0)
+
+    def count_articles_by_source(self) -> dict[str, int]:
+        """Return total persisted article counts grouped by source_name."""
+        stmt = (
+            select(ArticleORM.source_name, func.count(ArticleORM.id))
+            .group_by(ArticleORM.source_name)
+            .order_by(func.count(ArticleORM.id).desc(), ArticleORM.source_name.asc())
+        )
+        rows = self.session.execute(stmt).all()
+        return {str(name): int(cnt) for name, cnt in rows if name}
+
+    def list_editions(self, limit: int = 50) -> list[EditionSummary]:
+        """Return persisted edition summaries ordered newest first."""
+        stmt = (
+            select(EditionORM)
+            .order_by(EditionORM.generated_at.desc(), EditionORM.id.desc())
+            .limit(limit)
+        )
+        rows = self.session.scalars(stmt).all()
+        summaries: list[EditionSummary] = []
+        for row in rows:
+            raw_counts = row.section_counts_json or "{}"
+            counts = EditionSectionCounts.model_validate_json(raw_counts)
+            summaries.append(
+                EditionSummary(
+                    edition_id=row.edition_id,
+                    generated_at=_ensure_utc(row.generated_at) or row.generated_at,
+                    date=row.edition_date,
+                    title=row.title,
+                    total_stories=row.total_stories,
+                    section_counts=counts,
+                )
+            )
+        return summaries

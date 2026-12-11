@@ -209,3 +209,14 @@ class EditionDetailResponse(BaseModel):
     section_counts: EditionSectionCounts
     sections: EditionSections
     markdown: str
+
+
+class EditionSummary(BaseModel):
+    """Lightweight edition metadata for listing historical editions."""
+
+    edition_id: str
+    generated_at: datetime
+    date: str
+    title: str
+    total_stories: int
+    section_counts: EditionSectionCounts

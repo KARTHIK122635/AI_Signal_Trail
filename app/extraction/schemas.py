@@ -188,7 +188,7 @@ CATEGORY_SCHEMA_MAP: dict[ExtractionCategory, type[BaseModel]] = {
 
 
 class RawLLMExtractionPayload(BaseModel):
-    """Raw structured JSON payload expected from Qwen via Ollama."""
+    """Raw structured JSON payload expected from Google Gemini."""
 
     model_config = ConfigDict(extra="forbid")
 
@@ -207,6 +207,17 @@ class RawLLMExtractionPayload(BaseModel):
             )
         model_cls = CATEGORY_SCHEMA_MAP[self.category]
         return model_cls.model_validate(self.extracted_data)  # type: ignore[return-value]
+
+
+class GeminiStructuredOutputSchema(BaseModel):
+    """Typed Pydantic schema passed to Gemini structured JSON output."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    category: ExtractionCategory
+    confidence: float = Field(..., ge=0.0, le=1.0)
+    reasoning: Optional[str] = None
+    extracted_data: Optional[ExtractedDataUnion] = None
 
 
 class VerificationResult(BaseModel):
@@ -280,6 +291,9 @@ class ExtractedStoryRecord(BaseModel):
         return parsed
 
 
+UsageSource = Literal["api_metadata", "estimated", "mock_zero", "unavailable"]
+
+
 class ExtractionRunSummary(BaseModel):
     """Execution summary produced by the Phase 2 extraction, verification, and ranking pipeline."""
 
@@ -297,6 +311,15 @@ class ExtractionRunSummary(BaseModel):
     verified_count: int
     needs_review_count: int
     category_counts: dict[str, int] = Field(default_factory=dict)
+    llm_calls: int = Field(default=0, ge=0)
+    input_tokens: int = Field(default=0, ge=0)
+    output_tokens: int = Field(default=0, ge=0)
+    total_tokens: int = Field(default=0, ge=0)
+    thoughts_tokens: int = Field(default=0, ge=0)
+    cached_tokens: int = Field(default=0, ge=0)
+    estimated_cost_usd: Optional[float] = Field(default=None, ge=0.0)
+    usage_source: UsageSource = "unavailable"
+    duration_seconds: float = Field(default=0.0, ge=0.0)
 
 
 def compute_cluster_content_hash(cluster: StoryCluster) -> str:

@@ -433,7 +433,7 @@ def test_investor_case_b_investor_in_headline_company_in_body() -> None:
         ]
     )
 
-    # Regression check for live Qwen failure mode: "Thrive" extracted as company
+    # Regression check for LLM failure mode: "Thrive" extracted as company
     false_thrive = verifier.verify(
         category=ExtractionCategory.FUNDRAISING,
         extracted_data=FundraisingData(
@@ -967,3 +967,65 @@ def test_source_url_completeness_rejects_silent_omissions() -> None:
     assert omitted_res.needs_review is True
     assert omitted_res.checked_claims["source_urls"] is False
     assert any("silently omitted" in r.lower() for r in omitted_res.unsupported_facts)
+
+
+def test_investor_checks_from_and_nabs_from_with_body_corroboration() -> None:
+    """Real headline investor prepositions ('checks from', 'nabs $X from') verify cleanly when body corroborates company."""
+    verifier = FactVerifier()
+
+    # 1. 'hits $1.5B valuation after checks from Sequoia, Index, a16z' + body Series B
+    valkai_cluster = _make_cluster(
+        [
+            (
+                "AI drug discovery startup Valkai hits $1.5B valuation after checks from Sequoia, Index, a16z",
+                "https://techcrunch.example.com/valkai",
+                "Valkai, a startup run by 29-year-old Vignesh Rajendran, announced a Series B round of funding on Wednesday that values the nearly two-year-old company at $1.5 billion.",
+            )
+        ]
+    )
+    valkai_res = verifier.verify(
+        category=ExtractionCategory.FUNDRAISING,
+        extracted_data=FundraisingData(
+            company="Valkai",
+            round="Series B",
+            amount=None,
+            investors=["Sequoia", "Index", "a16z"],
+            summary="Valkai announced a Series B round valuing it at $1.5 billion.",
+        ),
+        source_urls=valkai_cluster.source_urls,
+        model_confidence=0.95,
+        cluster=valkai_cluster,
+    )
+    assert valkai_res.verified is True
+    assert valkai_res.checked_claims["company"] is True
+    assert valkai_res.checked_claims["round"] is True
+    assert valkai_res.checked_claims["investors"] is True
+    assert valkai_res.needs_review is False
+
+    # 2. 'Runlayer nabs $90M from Iconiq, Satya Nadella, and Mustafa Suleyman' + body total funding $132M
+    runlayer_cluster = _make_cluster(
+        [
+            (
+                "Runlayer nabs $90M from Iconiq, Satya Nadella, and Mustafa Suleyman",
+                "https://techcrunch.example.com/runlayer",
+                "This was a preemptive round that came together in under a week, according to Runlayer. It's the startup's third round in a year, bringing its total funding to $132 million.",
+            )
+        ]
+    )
+    runlayer_res = verifier.verify(
+        category=ExtractionCategory.FUNDRAISING,
+        extracted_data=FundraisingData(
+            company="Runlayer",
+            round=None,
+            amount="$90M",
+            investors=["Iconiq", "Satya Nadella", "Mustafa Suleyman"],
+            summary="Runlayer raised $90M from Iconiq, Satya Nadella, and Mustafa Suleyman.",
+        ),
+        source_urls=runlayer_cluster.source_urls,
+        model_confidence=0.94,
+        cluster=runlayer_cluster,
+    )
+    assert runlayer_res.verified is True
+    assert runlayer_res.checked_claims["investors"] is True
+    assert runlayer_res.checked_claims["amount"] is True
+    assert runlayer_res.needs_review is False

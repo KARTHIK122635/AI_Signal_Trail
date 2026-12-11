@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Optional
+from typing import Literal, Optional
 import uuid
 
 import httpx
@@ -13,7 +13,7 @@ from app.core.config import Settings, SourceConfig, get_settings
 from app.core.logging import get_logger
 from app.digest.generator import DigestGenerationStats, DigestGenerator, write_edition_files
 from app.extraction.extraction_service import ExtractionService, MockResponder
-from app.extraction.ollama_client import OllamaClient
+from app.extraction.gemini_client import GeminiClient
 from app.extraction.schemas import ExtractedStoryRecord, ExtractionRunSummary
 from app.ingestion.ingestion_service import IngestionService
 from app.processing.clustering import StoryClusterer
@@ -93,6 +93,8 @@ async def run_ingestion_pipeline(
     sources: Optional[list[SourceConfig]] = None,
     db_manager: Optional[DatabaseManager] = None,
     http_client: Optional[httpx.AsyncClient] = None,
+    trigger_type: Literal["manual", "scheduled"] = "manual",
+    run_id: Optional[str] = None,
 ) -> IngestionRunSummary:
     """Execute the complete Phase 1 pipeline in strict sequential order.
 
@@ -107,12 +109,20 @@ async def run_ingestion_pipeline(
     """
     active_settings = settings or get_settings()
     started_at = datetime.now(timezone.utc)
-    run_id = f"run-{started_at.strftime('%Y%m%dT%H%M%SZ')}-{uuid.uuid4().hex[:8]}"
+    resolved_run_id = run_id or f"run-{started_at.strftime('%Y%m%dT%H%M%SZ')}-{uuid.uuid4().hex[:8]}"
 
-    logger.info("Starting Phase 1 ingestion pipeline (run_id=%s)", run_id)
+    logger.info(
+        "Starting Phase 1 ingestion pipeline (run_id=%s, trigger_type=%s)",
+        resolved_run_id,
+        trigger_type,
+    )
 
     owns_db = db_manager is None
     active_db = db_manager or DatabaseManager(active_settings.DATABASE_URL)
+
+    batch = None
+    valid_articles: list[ArticleRecord] = []
+    invalid_articles = 0
 
     try:
         active_db.init_db()
@@ -125,8 +135,6 @@ async def run_ingestion_pipeline(
         )
         batch = await ingestion_service.ingest_all()
 
-        valid_articles: list[ArticleRecord] = []
-        invalid_articles = 0
         for raw_item in batch.items:
             try:
                 article = convert_raw_item_to_article(raw_item)
@@ -164,15 +172,32 @@ async def run_ingestion_pipeline(
             clustering_result.multi_source_clusters,
         )
 
+        failed_errors = [
+            f"{sr.source_name}: {sr.error_message or 'fetch failed'}"
+            for sr in batch.source_results
+            if sr.status == "failed"
+        ]
+        if batch.sources_enabled > 0 and batch.sources_succeeded == 0:
+            exec_status: Literal["running", "success", "partial_success", "failed"] = "failed"
+        elif batch.sources_failed > 0:
+            exec_status = "partial_success"
+        else:
+            exec_status = "success"
+        error_details = "; ".join(failed_errors)[:2000] if failed_errors else None
+
         with active_db.session_scope() as session:
             repo = NewsRepository(session)
             save_stats = repo.save_clusters(clustering_result.clusters)
 
             completed_at = datetime.now(timezone.utc)
+            duration_seconds = round(max(0.0, (completed_at - started_at).total_seconds()), 3)
             summary = IngestionRunSummary(
-                run_id=run_id,
+                run_id=resolved_run_id,
+                trigger_type=trigger_type,
+                execution_status=exec_status,
                 started_at=started_at,
                 completed_at=completed_at,
+                duration_seconds=duration_seconds,
                 total_sources_configured=batch.total_sources_configured,
                 sources_enabled=batch.sources_enabled,
                 sources_succeeded=batch.sources_succeeded,
@@ -185,6 +210,7 @@ async def run_ingestion_pipeline(
                 story_clusters_created=clustering_result.total_clusters,
                 articles_saved=save_stats.total_articles_saved,
                 clusters_saved=save_stats.total_clusters_saved,
+                error_details=error_details,
                 source_results=batch.source_results,
             )
             repo.save_run_summary(summary)
@@ -194,10 +220,48 @@ async def run_ingestion_pipeline(
             summary.articles_saved,
             summary.clusters_saved,
         )
-        logger.info("Phase 1 ingestion pipeline completed (run_id=%s)", run_id)
+        logger.info(
+            "Phase 1 ingestion pipeline completed (run_id=%s, trigger_type=%s, status=%s, duration_s=%.3f)",
+            resolved_run_id,
+            trigger_type,
+            exec_status,
+            duration_seconds,
+        )
         return summary
     except Exception as exc:
-        logger.exception("Unexpected error during ingestion pipeline (%s): %s", run_id, exc)
+        logger.exception("Unexpected error during ingestion pipeline (%s): %s", resolved_run_id, exc)
+        failed_at = datetime.now(timezone.utc)
+        failed_duration = round(max(0.0, (failed_at - started_at).total_seconds()), 3)
+        try:
+            active_db.init_db()
+            with active_db.session_scope() as session:
+                repo = NewsRepository(session)
+                repo.save_run_summary(
+                    IngestionRunSummary(
+                        run_id=resolved_run_id,
+                        trigger_type=trigger_type,
+                        execution_status="failed",
+                        started_at=started_at,
+                        completed_at=failed_at,
+                        duration_seconds=failed_duration,
+                        total_sources_configured=batch.total_sources_configured if batch else 0,
+                        sources_enabled=batch.sources_enabled if batch else 0,
+                        sources_succeeded=batch.sources_succeeded if batch else 0,
+                        sources_failed=batch.sources_failed if batch else 0,
+                        total_items_fetched=len(batch.items) if batch else 0,
+                        valid_articles=len(valid_articles),
+                        invalid_articles=invalid_articles,
+                        duplicate_articles_identified=0,
+                        duplicate_groups_merged=0,
+                        story_clusters_created=0,
+                        articles_saved=0,
+                        clusters_saved=0,
+                        error_details=f"{type(exc).__name__}: {str(exc)[:1800]}",
+                        source_results=batch.source_results if batch else [],
+                    )
+                )
+        except Exception as log_exc:
+            logger.error("Could not persist failed ingestion run summary (%s): %s", resolved_run_id, log_exc)
         raise
     finally:
         if owns_db:
@@ -208,7 +272,7 @@ async def run_phase2_pipeline(
     *,
     settings: Optional[Settings] = None,
     db_manager: Optional[DatabaseManager] = None,
-    ollama_client: Optional[OllamaClient] = None,
+    gemini_client: Optional[GeminiClient] = None,
     mock_mode: Optional[bool] = None,
     mock_responder: Optional[MockResponder] = None,
     force_reprocess: bool = False,
@@ -228,7 +292,7 @@ async def run_phase2_pipeline(
             clusters = repo.list_clusters(limit=limit or 500)
             service = ExtractionService(
                 settings=active_settings,
-                ollama_client=ollama_client,
+                gemini_client=gemini_client,
                 mock_mode=mock_mode,
                 mock_responder=mock_responder,
             )
@@ -259,10 +323,14 @@ def run_phase3_pipeline(
     db_manager: Optional[DatabaseManager] = None,
     title: Optional[str] = None,
     include_needs_review: bool = True,
+    exclude_mock: Optional[bool] = None,
     output_dir: Optional[str | Path] = None,
 ) -> tuple[PersistedEdition, DigestGenerationStats]:
     """Execute the Phase 3 edition generation and SQLite persistence workflow."""
     active_settings = settings or get_settings()
+    resolved_exclude_mock = (
+        (not active_settings.is_mock_mode) if exclude_mock is None else exclude_mock
+    )
     logger.info("Starting Phase 3 digest edition generation pipeline")
 
     owns_db = db_manager is None
@@ -277,6 +345,7 @@ def run_phase3_pipeline(
                 repo,
                 title=title,
                 include_needs_review=include_needs_review,
+                exclude_mock=resolved_exclude_mock,
             )
 
         target_dir = output_dir or active_settings.EDITION_OUTPUT_DIR

@@ -137,6 +137,7 @@ class DigestGenerator:
         generated_at: Optional[datetime] = None,
         title: Optional[str] = None,
         include_needs_review: bool = True,
+        exclude_mock: bool = False,
     ) -> tuple[EditionDocument, str, DigestGenerationStats]:
         """Filter, deduplicate, group, validate, and render a Digest edition without LLM rewriting."""
         t0 = time.perf_counter()
@@ -172,6 +173,9 @@ class DigestGenerator:
         needs_review_count = 0
 
         for record in ordered_records:
+            if exclude_mock and record.extraction_model.lower().startswith("mock:"):
+                _exclude("mock_record_excluded")
+                continue
             if record.status != "extracted":
                 _exclude(f"status_{record.status}")
                 continue
@@ -352,6 +356,7 @@ class DigestGenerator:
         generated_at: Optional[datetime] = None,
         title: Optional[str] = None,
         include_needs_review: bool = True,
+        exclude_mock: bool = False,
     ) -> tuple[PersistedEdition, DigestGenerationStats]:
         """Retrieve verified Phase 2 extractions from SQLite, build, validate, and persist edition."""
         now = generated_at or datetime.now(timezone.utc)
@@ -372,7 +377,24 @@ class DigestGenerator:
             generated_at=now,
             title=title,
             include_needs_review=include_needs_review,
+            exclude_mock=exclude_mock,
         )
+
+        # Avoid duplicate edition rows on unintended repeated requests when date, title, and stories match latest
+        latest = repository.get_latest_edition()
+        if (
+            latest is not None
+            and latest.edition.date == edition.date
+            and latest.edition.title == edition.title
+            and latest.edition.sections == edition.sections
+        ):
+            logger.info(
+                "Reusing unchanged latest edition %s instead of inserting duplicate edition row",
+                latest.edition.edition_id,
+            )
+            stats.edition_id = latest.edition.edition_id
+            return latest, stats
+
         persisted = repository.save_edition(edition, markdown)
         logger.info(
             "Persisted edition %s to SQLite (total_stories=%d, duration_ms=%.2f)",

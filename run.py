@@ -13,14 +13,14 @@ import uvicorn
 from app.core.config import get_settings
 from app.core.exceptions import ExtractionError
 from app.core.logging import setup_logging
-from app.extraction.ollama_client import OllamaClient
+from app.extraction.gemini_client import GeminiClient
 from app.pipeline import run_ingestion_pipeline, run_phase2_pipeline, run_phase3_pipeline
 from app.storage.database import DatabaseManager
 
 
 def _build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        description="AI News Intelligence Platform CLI (Phase 1 & Phase 2)",
+        description="AI News Intelligence Platform CLI (Phases 1-3)",
     )
     subparsers = parser.add_subparsers(dest="command")
 
@@ -42,18 +42,18 @@ def _build_parser() -> argparse.ArgumentParser:
 
     subparsers.add_parser(
         "model-status",
-        help="Check local Ollama availability and configured Qwen model status",
+        help="Check Google Gemini API key configuration and configured model availability",
     )
 
     extract_parser = subparsers.add_parser(
         "extract",
-        help="Run the Phase 2 Qwen extraction, verification, and ranking pipeline",
+        help="Run the Phase 2 Gemini extraction, verification, and ranking pipeline",
     )
     mode_group = extract_parser.add_mutually_exclusive_group()
     mode_group.add_argument(
         "--live",
         action="store_true",
-        help="Use live local Ollama Qwen inference (overrides LLM_MOCK_MODE)",
+        help="Use live Google Gemini API inference (requires GEMINI_API_KEY; overrides LLM_MOCK_MODE)",
     )
     mode_group.add_argument(
         "--mock",
@@ -97,15 +97,17 @@ def _build_parser() -> argparse.ArgumentParser:
 
 async def _check_model_status_async() -> tuple[dict, bool]:
     settings = get_settings()
-    async with OllamaClient(
-        base_url=settings.OLLAMA_BASE_URL,
-        model=settings.OLLAMA_MODEL,
-        timeout=settings.OLLAMA_TIMEOUT,
-        num_ctx=settings.OLLAMA_NUM_CTX,
-        think=settings.OLLAMA_THINK,
+    async with GeminiClient(
+        api_key=settings.get_gemini_api_key_value(),
+        model=settings.GEMINI_MODEL,
+        timeout=settings.GEMINI_TIMEOUT,
+        max_retries=settings.GEMINI_MAX_RETRIES,
+        backoff_seconds=settings.GEMINI_BACKOFF_SECONDS,
     ) as client:
         status = await client.check_model_available()
-        return asdict(status), (status.service_reachable and status.model_available)
+        payload = asdict(status)
+        payload["mock_mode"] = settings.is_mock_mode
+        return payload, (status.service_reachable and status.model_available)
 
 
 def main(argv: Optional[list[str]] = None) -> int:

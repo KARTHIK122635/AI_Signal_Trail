@@ -72,7 +72,7 @@ def _record(
         confidence=0.92,
         needs_review=needs_review,
         review_reasons=review_reasons or [],
-        extraction_model="qwen3:8b",
+        extraction_model="gemini-3.5-flash",
         published_at=published_at,
         verification=VerificationResult(
             verified=verified,
@@ -283,7 +283,7 @@ def test_digest_handles_zero_stories_empty_sections_and_corrupt_records_safely()
         source_urls=["https://example.com/foo"],
         confidence=0.9,
         needs_review=False,
-        extraction_model="qwen3:8b",
+        extraction_model="gemini-3.5-flash",
         verification=VerificationResult(verified=True, needs_review=False),
         ranking=RankingResult(rank_score=70.0, recency_score=40.0, signal_quality_score=30.0),
     )

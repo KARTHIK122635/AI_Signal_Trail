@@ -1,1 +1,1 @@
-"""Phase 2 local Qwen extraction, prompts, schemas, and relevance filtering."""
+"""Phase 2 Google Gemini extraction, prompts, schemas, and relevance filtering."""

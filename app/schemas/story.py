@@ -44,8 +44,11 @@ class IngestionRunSummary(BaseModel):
     """Comprehensive execution summary for an end-to-end Phase 1 pipeline run."""
 
     run_id: str
+    trigger_type: Literal["manual", "scheduled"] = "manual"
+    execution_status: Literal["running", "success", "partial_success", "failed"] = "success"
     started_at: datetime
     completed_at: datetime
+    duration_seconds: float = 0.0
     total_sources_configured: int
     sources_enabled: int
     sources_succeeded: int
@@ -58,4 +61,5 @@ class IngestionRunSummary(BaseModel):
     story_clusters_created: int
     articles_saved: int
     clusters_saved: int
+    error_details: Optional[str] = None
     source_results: list[SourceFetchStats] = Field(default_factory=list)

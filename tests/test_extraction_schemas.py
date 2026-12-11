@@ -110,5 +110,5 @@ def test_invalid_category_incorrect_types_and_malformed_payload_rejected() -> No
             source_urls=["not-a-url"],
             confidence=0.9,
             needs_review=False,
-            extraction_model="qwen3:8b",
+            extraction_model="gemini-3.5-flash",
         )

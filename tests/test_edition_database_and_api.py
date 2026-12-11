@@ -136,7 +136,7 @@ def _seed_all_four_categories(db: DatabaseManager) -> None:
                 confidence=0.92,
                 needs_review=rev,
                 review_reasons=["Single-source depth warning"] if rev else [],
-                extraction_model="qwen3:8b",
+                extraction_model="gemini-3.5-flash",
                 published_at=pub,
                 verification=VerificationResult(verified=True, needs_review=rev),
                 ranking=RankingResult(rank_score=rank, recency_score=40.0, signal_quality_score=rank - 40.0),
@@ -197,14 +197,13 @@ def test_edition_repository_saves_retrieves_latest_by_id_and_preserves_history(t
     db.dispose()
 
 
-def test_edition_api_lifecycle_offline_without_ollama_and_error_cases(tmp_path: Path) -> None:
+def test_edition_api_lifecycle_offline_without_gemini_key_and_error_cases(tmp_path: Path) -> None:
     db_url = f"sqlite:///{(tmp_path / 'edition_api.db').as_posix()}"
     settings = Settings(
         _env_file=None,
         DATABASE_URL=db_url,
         LOG_FILE=str(tmp_path / "api.log"),
-        # Explicitly point Ollama at closed port to guarantee offline isolation
-        OLLAMA_BASE_URL="http://127.0.0.1:19999",
+        LLM_MOCK_MODE=True,
     )
     app = create_app(settings=settings)
 
@@ -276,6 +275,93 @@ def test_edition_api_lifecycle_offline_without_ollama_and_error_cases(tmp_path: 
         assert resp_verified_only.status_code == 200
         assert resp_verified_only.json()["section_counts"]["company_spotlight"] == 0
         assert resp_verified_only.json()["total_stories"] == 3
+        verified_only_id = resp_verified_only.json()["edition_id"]
+
+        # 8. Unintended repeated identical POST /editions/generate reuses latest unchanged edition without duplicate DB row
+        resp_repeat = client.post(
+            "/editions/generate",
+            json={"include_needs_review": False},
+        )
+        assert resp_repeat.status_code == 200
+        assert resp_repeat.json()["edition_id"] == verified_only_id
+
+
+def test_live_mode_edition_generation_excludes_mock_extractions(tmp_path: Path) -> None:
+    db_url = f"sqlite:///{(tmp_path / 'live_mode_editions.db').as_posix()}"
+    settings = Settings(
+        _env_file=None,
+        DATABASE_URL=db_url,
+        LOG_FILE=str(tmp_path / "live_api.log"),
+        LLM_MOCK_MODE=False,
+        GEMINI_API_KEY="test-key",
+    )
+    app = create_app(settings=settings)
+    with TestClient(app) as client:
+        _seed_all_four_categories(app.state.db_manager)
+        # Insert one synthetic mock cluster + extraction that must never enter a live edition
+        mock_time = datetime(2026, 12, 10, 0, 0, tzinfo=timezone.utc)
+        mock_url = "https://s1.example.com/mock-a"
+        mock_art = ArticleRecord(
+            title="A synthetic mock title",
+            url=mock_url,
+            normalized_url=mock_url,
+            published_at=mock_time,
+            source_name="Mock Source",
+            clean_text="Synthetic mock artifact.",
+            fetched_at=mock_time,
+            content_hash=compute_content_hash("A synthetic mock title", "Synthetic mock artifact."),
+        )
+        with app.state.db_manager.session_scope() as session:
+            repo = NewsRepository(session)
+            repo.save_clusters(
+                [
+                    StoryCluster(
+                        cluster_id="c-mock-artifact",
+                        representative_title=mock_art.title,
+                        representative_url=mock_url,
+                        representative_clean_text=mock_art.clean_text,
+                        article_count=1,
+                        source_names=["Mock Source"],
+                        source_urls=[mock_url],
+                        normalized_urls=[mock_url],
+                        published_dates=[mock_time],
+                        earliest_published_at=mock_time,
+                        latest_published_at=mock_time,
+                        articles=[mock_art],
+                        cluster_reason="Mock seed",
+                    )
+                ]
+            )
+            repo.save_extractions(
+                [
+                    ExtractedStoryRecord(
+                        story_cluster_id="c-mock-artifact",
+                        status="extracted",
+                        category=ExtractionCategory.FUNDRAISING,
+                        extracted_data=FundraisingData(
+                            company="A",
+                            round=None,
+                            amount="$10M",
+                            investors=[],
+                            summary="Synthetic mock artifact.",
+                        ),
+                        source_urls=["https://s1.example.com/mock-a"],
+                        confidence=0.90,
+                        needs_review=False,
+                        extraction_model="mock:gemini-3.5-flash",
+                        verification=VerificationResult(verified=True, needs_review=False),
+                        ranking=RankingResult(rank_score=85.0, recency_score=40.0, signal_quality_score=45.0),
+                    )
+                ]
+            )
+
+        resp = client.post("/editions/generate")
+        assert resp.status_code == 200
+        assert resp.json()["total_stories"] == 4
+        latest = client.get("/editions/latest").json()
+        companies = [item["company"] for item in latest["sections"]["fundraising"]]
+        assert "VectorScale" in companies
+        assert "A" not in companies
 
 
 def test_edition_api_handles_database_failure_cleanly(tmp_path: Path) -> None:

@@ -109,8 +109,17 @@ class IngestionRunORM(Base):
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
     run_id: Mapped[str] = mapped_column(String(64), unique=True, index=True, nullable=False)
+    trigger_type: Mapped[str] = mapped_column(
+        String(32), nullable=False, default="manual", server_default="manual"
+    )
+    execution_status: Mapped[str] = mapped_column(
+        String(32), nullable=False, default="success", server_default="success"
+    )
     started_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
     completed_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    duration_seconds: Mapped[float] = mapped_column(
+        Float, nullable=False, default=0.0, server_default="0.0"
+    )
     total_sources_configured: Mapped[int] = mapped_column(Integer, nullable=False)
     sources_enabled: Mapped[int] = mapped_column(Integer, nullable=False)
     sources_succeeded: Mapped[int] = mapped_column(Integer, nullable=False)
@@ -123,6 +132,7 @@ class IngestionRunORM(Base):
     story_clusters_created: Mapped[int] = mapped_column(Integer, nullable=False)
     articles_saved: Mapped[int] = mapped_column(Integer, nullable=False)
     clusters_saved: Mapped[int] = mapped_column(Integer, nullable=False)
+    error_details: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
     source_results_json: Mapped[str] = mapped_column(Text, nullable=False, default="[]")
 
 
@@ -194,6 +204,19 @@ class ExtractionRunORM(Base):
     verified_count: Mapped[int] = mapped_column(Integer, nullable=False)
     needs_review_count: Mapped[int] = mapped_column(Integer, nullable=False)
     category_counts_json: Mapped[str] = mapped_column(Text, nullable=False, default="{}")
+    llm_calls: Mapped[int] = mapped_column(Integer, nullable=False, default=0, server_default="0")
+    input_tokens: Mapped[int] = mapped_column(Integer, nullable=False, default=0, server_default="0")
+    output_tokens: Mapped[int] = mapped_column(Integer, nullable=False, default=0, server_default="0")
+    total_tokens: Mapped[int] = mapped_column(Integer, nullable=False, default=0, server_default="0")
+    thoughts_tokens: Mapped[int] = mapped_column(Integer, nullable=False, default=0, server_default="0")
+    cached_tokens: Mapped[int] = mapped_column(Integer, nullable=False, default=0, server_default="0")
+    estimated_cost_usd: Mapped[Optional[float]] = mapped_column(Float, nullable=True)
+    usage_source: Mapped[str] = mapped_column(
+        String(32), nullable=False, default="unavailable", server_default="unavailable"
+    )
+    duration_seconds: Mapped[float] = mapped_column(
+        Float, nullable=False, default=0.0, server_default="0.0"
+    )
 
 
 class EditionORM(Base):

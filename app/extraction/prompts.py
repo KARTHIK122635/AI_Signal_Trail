@@ -1,9 +1,10 @@
-"""Prompt templates and structured JSON schema for factual Phase 2 Qwen extraction."""
+"""Prompt templates and structured JSON schema for factual Phase 2 Gemini extraction."""
 
 from __future__ import annotations
 
 from typing import Any
 
+from app.extraction.schemas import GeminiStructuredOutputSchema
 from app.schemas.story import StoryCluster
 
 EXTRACTION_SYSTEM_PROMPT = """You are a factual technology and startup news extraction engine.
@@ -43,30 +44,7 @@ EVIDENCE CLASSIFICATION RULES:
      extracted_data keys: company (str), what_they_do (str), why_it_matters (str).
   5. IRRELEVANT: Entertainment, celebrity gossip, sports, lifestyle, or stories lacking meaningful tech/startup/AI relevance, or insufficient evidence to fit the four sections. Set extracted_data to null."""
 
-EXTRACTION_JSON_SCHEMA: dict[str, Any] = {
-    "type": "object",
-    "required": ["category", "confidence", "reasoning", "extracted_data"],
-    "properties": {
-        "category": {
-            "type": "string",
-            "enum": [
-                "FUNDRAISING",
-                "TALENT_LEADERSHIP_MOVES",
-                "STARTUPS_HIRING",
-                "COMPANY_SPOTLIGHT",
-                "IRRELEVANT",
-            ],
-        },
-        "confidence": {
-            "type": "number",
-            "minimum": 0.0,
-            "maximum": 1.0,
-        },
-        "reasoning": {"type": ["string", "null"]},
-        "extracted_data": {"type": ["object", "null"]},
-    },
-    "additionalProperties": False,
-}
+EXTRACTION_JSON_SCHEMA: dict[str, Any] = GeminiStructuredOutputSchema.model_json_schema()
 
 _MAX_ARTICLE_CHARS = 3500
 

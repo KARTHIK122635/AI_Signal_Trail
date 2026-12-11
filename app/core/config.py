@@ -86,24 +86,30 @@ class Settings(BaseSettings):
 
     HTTP_TIMEOUT: float = Field(default=15.0, gt=0)
     MAX_RETRIES: int = Field(default=2, ge=0, le=10)
-    USER_AGENT: str = "AINewsIntelligenceBot/0.1 (+https://example.local/phase1)"
+    USER_AGENT: str = "AINewsIntelligenceBot/0.2 (+https://example.local/agent)"
     SOURCES_CONFIG_PATH: str = "config/sources.yaml"
 
-    # Phase 2 Local Qwen / Ollama Configuration
-    LLM_PROVIDER: str = "ollama"
-    LLM_MOCK_MODE: bool = True
-    OLLAMA_BASE_URL: str = "http://localhost:11434"
-    OLLAMA_MODEL: str = "qwen3:8b"
-    OLLAMA_TIMEOUT: float = Field(default=180.0, gt=0)
-    OLLAMA_NUM_CTX: int = Field(default=8192, ge=512)
-    OLLAMA_THINK: bool = False
-    EXTRACTION_LOW_CONFIDENCE_THRESHOLD: float = Field(default=0.70, ge=0.0, le=1.0)
-    EDITION_OUTPUT_DIR: Optional[str] = None
+    # Automated Ingestion Scheduler Configuration
+    INGESTION_SCHEDULER_ENABLED: bool = True
+    INGESTION_AUTO_START: bool = True
+    INGESTION_INTERVAL_MINUTES: int = Field(default=60, ge=1, le=10080)
 
-    # Backward-compatible optional placeholders retained for configuration compatibility
-    QWEN_API_KEY: Optional[SecretStr] = None
-    QWEN_BASE_URL: Optional[str] = None
-    QWEN_MODEL: Optional[str] = None
+    # Phase 2 Google Gemini Extraction Configuration
+    LLM_PROVIDER: Literal["gemini", "mock"] = "gemini"
+    LLM_MOCK_MODE: bool = True
+    GEMINI_API_KEY: Optional[SecretStr] = None
+    GEMINI_MODEL: str = "gemini-3.5-flash"
+    GEMINI_TIMEOUT: float = Field(default=60.0, gt=0)
+    GEMINI_MAX_RETRIES: int = Field(default=3, ge=0, le=10)
+    GEMINI_BACKOFF_SECONDS: float = Field(default=1.0, ge=0.0, le=30.0)
+    GEMINI_REQUEST_DELAY_SECONDS: float = Field(default=0.0, ge=0.0, le=60.0)
+    GEMINI_INPUT_COST_PER_1M_TOKENS: Optional[float] = Field(default=None, ge=0.0)
+    GEMINI_OUTPUT_COST_PER_1M_TOKENS: Optional[float] = Field(default=None, ge=0.0)
+    GEMINI_CACHED_INPUT_COST_PER_1M_TOKENS: Optional[float] = Field(default=None, ge=0.0)
+    GEMINI_PRICING_VERSION: Optional[str] = None
+    EXTRACTION_LOW_CONFIDENCE_THRESHOLD: float = Field(default=0.70, ge=0.0, le=1.0)
+
+    EDITION_OUTPUT_DIR: Optional[str] = None
 
     # Deduplication and clustering thresholds (explainable RapidFuzz scores on 0-100 scale)
     DEDUP_TITLE_THRESHOLD: float = Field(default=84.0, ge=0.0, le=100.0)
@@ -122,24 +128,71 @@ class Settings(BaseSettings):
             raise ValueError(f"LOG_LEVEL must be one of {sorted(allowed)}, got {value!r}")
         return normalized
 
-    @field_validator("QWEN_BASE_URL", "QWEN_MODEL", mode="before")
+    @field_validator("LLM_PROVIDER", mode="before")
     @classmethod
-    def empty_string_to_none(cls, value: Any) -> Optional[str]:
+    def normalize_llm_provider(cls, value: Any) -> str:
+        normalized = str(value or "gemini").strip().lower()
+        if normalized not in {"gemini", "mock"}:
+            raise ValueError(
+                f"Unsupported LLM_PROVIDER {value!r}. Supported providers: 'gemini', 'mock'."
+            )
+        return normalized
+
+    @field_validator("GEMINI_MODEL")
+    @classmethod
+    def require_gemini_model(cls, value: str) -> str:
+        cleaned = value.strip()
+        if not cleaned:
+            raise ValueError("GEMINI_MODEL must not be empty.")
+        return cleaned
+
+    @field_validator(
+        "GEMINI_INPUT_COST_PER_1M_TOKENS",
+        "GEMINI_OUTPUT_COST_PER_1M_TOKENS",
+        "GEMINI_CACHED_INPUT_COST_PER_1M_TOKENS",
+        mode="before",
+    )
+    @classmethod
+    def parse_optional_cost_rate(cls, value: Any) -> Any:
         if value is None:
             return None
-        text = str(value).strip()
-        return text or None
+        if isinstance(value, str):
+            cleaned = value.strip()
+            if not cleaned or cleaned.lower() in {"null", "none"}:
+                return None
+            return cleaned
+        return value
+
+    @field_validator("GEMINI_PRICING_VERSION", mode="before")
+    @classmethod
+    def parse_optional_pricing_version(cls, value: Any) -> Optional[str]:
+        if value is None:
+            return None
+        cleaned = str(value).strip()
+        return None if not cleaned or cleaned.lower() in {"null", "none"} else cleaned
 
     @property
-    def has_qwen_api_key(self) -> bool:
-        """Return True if a non-empty Qwen API key is configured without exposing its value."""
-        return bool(self.QWEN_API_KEY and self.QWEN_API_KEY.get_secret_value().strip())
+    def is_mock_mode(self) -> bool:
+        """Return True when offline mock extraction is explicitly active."""
+        return self.LLM_MOCK_MODE or self.LLM_PROVIDER == "mock"
+
+    @property
+    def has_gemini_api_key(self) -> bool:
+        """Return True if a non-empty Gemini API key is configured without exposing its value."""
+        return bool(self.GEMINI_API_KEY and self.GEMINI_API_KEY.get_secret_value().strip())
+
+    def get_gemini_api_key_value(self) -> Optional[str]:
+        """Return raw Gemini API key for authenticated SDK calls (never log or serialize)."""
+        if not self.GEMINI_API_KEY:
+            return None
+        val = self.GEMINI_API_KEY.get_secret_value().strip()
+        return val or None
 
     def get_secret_values(self) -> list[str]:
         """Return secret strings that must always be redacted from logs."""
         secrets: list[str] = []
-        if self.QWEN_API_KEY:
-            raw = self.QWEN_API_KEY.get_secret_value().strip()
+        if self.GEMINI_API_KEY:
+            raw = self.GEMINI_API_KEY.get_secret_value().strip()
             if raw:
                 secrets.append(raw)
         return secrets
@@ -156,15 +209,19 @@ class Settings(BaseSettings):
             "log_file": self.LOG_FILE,
             "http_timeout": self.HTTP_TIMEOUT,
             "max_retries": self.MAX_RETRIES,
+            "ingestion_scheduler_enabled": self.INGESTION_SCHEDULER_ENABLED,
+            "ingestion_auto_start": self.INGESTION_AUTO_START,
+            "ingestion_interval_minutes": self.INGESTION_INTERVAL_MINUTES,
             "llm_provider": self.LLM_PROVIDER,
-            "llm_mock_mode": self.LLM_MOCK_MODE,
-            "ollama_base_url": self.OLLAMA_BASE_URL,
-            "ollama_model": self.OLLAMA_MODEL,
-            "ollama_timeout": self.OLLAMA_TIMEOUT,
-            "ollama_num_ctx": self.OLLAMA_NUM_CTX,
-            "qwen_api_key_configured": self.has_qwen_api_key,
-            "qwen_base_url": self.QWEN_BASE_URL,
-            "qwen_model": self.QWEN_MODEL,
+            "llm_mock_mode": self.is_mock_mode,
+            "gemini_model": self.GEMINI_MODEL,
+            "gemini_timeout": self.GEMINI_TIMEOUT,
+            "gemini_max_retries": self.GEMINI_MAX_RETRIES,
+            "gemini_api_key_configured": self.has_gemini_api_key,
+            "gemini_input_cost_per_1m_tokens": self.GEMINI_INPUT_COST_PER_1M_TOKENS,
+            "gemini_output_cost_per_1m_tokens": self.GEMINI_OUTPUT_COST_PER_1M_TOKENS,
+            "gemini_cached_input_cost_per_1m_tokens": self.GEMINI_CACHED_INPUT_COST_PER_1M_TOKENS,
+            "gemini_pricing_version": self.GEMINI_PRICING_VERSION,
         }
 
 

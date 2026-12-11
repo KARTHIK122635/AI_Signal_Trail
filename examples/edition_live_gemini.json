@@ -1,0 +1,40 @@
+{
+  "edition_id": "edition-live-gemini-2026-12-11-001",
+  "generated_at": "2026-12-11T14:08:00.934689Z",
+  "date": "2026-12-11",
+  "title": "AI News Intelligence — Daily Digest (Live Gemini 3.5 Flash Sample)",
+  "total_stories": 1,
+  "section_counts": {
+    "fundraising": 1,
+    "talent_leadership_moves": 0,
+    "startups_hiring": 0,
+    "company_spotlight": 0
+  },
+  "sections": {
+    "fundraising": [
+      {
+        "story_cluster_id": "cluster-cdea273464bd8f9f",
+        "summary": "AI drug discovery startup Valkai announced a Series B funding round that values the company at $1.5 billion.",
+        "source_urls": [
+          "https://techcrunch.com/2026/12/09/ai-drug-discovery-startup-valkai-hits-1-5b-valuation-after-checks-from-sequoia-index-a16z/"
+        ],
+        "published_at": "2026-12-09T22:19:32Z",
+        "needs_review": false,
+        "verification_status": "verified",
+        "review_reasons": [],
+        "rank_score": 72.0,
+        "company": "Valkai",
+        "round": "Series B",
+        "amount": null,
+        "investors": [
+          "Sequoia",
+          "Index",
+          "a16z"
+        ]
+      }
+    ],
+    "talent_leadership_moves": [],
+    "startups_hiring": [],
+    "company_spotlight": []
+  }
+}

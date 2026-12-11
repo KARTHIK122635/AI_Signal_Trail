@@ -1,12 +1,12 @@
 # System Architecture — AI News Intelligence Platform
 
-This document describes the verified, implemented architecture across all three completed phases of the **AI News Intelligence Platform**.
+This document describes the active architecture of the **AI News Intelligence Platform** (Phases 1–3 backend + Google Gemini extraction + Streamlit dashboard).
 
 ---
 
 ## 1. High-Level Architecture
 
-The platform is a modular three-stage pipeline backed by SQLite (SQLAlchemy 2.0), local LLM inference (Ollama `qwen3:8b`), and a FastAPI REST interface:
+The platform is a modular pipeline backed by SQLite (SQLAlchemy 2.0), Google Gemini API extraction (`google-genai` / `gemini-3.5-flash`) with token/cost telemetry (`api_metadata`), an explicit offline mock mode, FastAPI REST endpoints, an APScheduler hourly ingestion loop, and a Streamlit dashboard:
 
 ```mermaid
 flowchart LR
@@ -14,13 +14,14 @@ flowchart LR
     ING --> PROC["Phase 1: TextCleaner, UrlNormalizer, Deduplicator, StoryClusterer"]
     PROC --> DB[("SQLite DB")]
     DB --> REL["Phase 2: relevance_filter"]
-    REL --> EXT["Phase 2: ExtractionService and OllamaClient (qwen3:8b)"]
+    REL --> EXT["Phase 2: ExtractionService and GeminiClient (gemini-3.5-flash)"]
     EXT --> VER["Phase 2: FactVerifier (Deterministic)"]
     VER --> RNK["Phase 2: Deterministic Ranker"]
     RNK --> DB
     DB --> DIG["Phase 3: DigestGenerator and Markdown Renderer"]
     DIG --> DB
-    DB --> API["Phase 3: FastAPI Endpoints (/editions/*, /health)"]
+    DB --> API["FastAPI REST API (/editions/*, /system/status, /ingestion/*, /extraction/*)"]
+    API --> UI["Streamlit Three-Page Dashboard"]
 ```
 
 ---
@@ -29,15 +30,17 @@ flowchart LR
 
 | Package / Module | Core Classes & Functions | Responsibility |
 | --- | --- | --- |
-| `app/core/` | `Settings`, `get_settings`, `load_sources_config`, `setup_logging`, custom exceptions | Centralized Pydantic Settings, YAML source loader, rotating logs with `SecretRedactingFilter`, and typed exception hierarchy (`IngestionError`, `ExtractionError`, `OllamaUnavailableError`, `StorageError`). |
+| `app/core/` | `Settings`, `get_settings`, `load_sources_config`, `setup_logging`, custom exceptions | Centralized Pydantic Settings, YAML source loader, rotating logs with `SecretRedactingFilter` (redacting `GEMINI_API_KEY`), and typed exception hierarchy (`IngestionError`, `LLMConfigurationError`, `LLMRateLimitError`, `LLMTimeoutError`, `LLMUnavailableError`, `StorageError`). |
 | `app/ingestion/` | `BaseConnector`, `RSSConnector`, `HTMLConnector`, `IngestionService` | Async HTTPX connectors fetching RSS 2.0, Atom 1.0, and static HTML pages with retry/timeout handling and independent source-level failure isolation. |
 | `app/processing/` | `clean_article_text`, `normalize_url`, `ArticleDeduplicator`, `StoryClusterer` | Noise-stripped multi-paragraph extraction, UTM/tracking query removal, explainable duplicate grouping (`duplicate_group`), and deterministic SHA-256 event clustering (`StoryCluster`). |
-| `app/extraction/` | `OllamaClient`, `ExtractionService`, `evaluate_cluster_relevance`, `prompts.py`, `schemas.py` | Local Ollama `/api/tags` & `/api/chat` structured JSON extraction (`FUNDRAISING`, `TALENT_LEADERSHIP_MOVES`, `STARTUPS_HIRING`, `COMPANY_SPOTLIGHT`, `IRRELEVANT`), injection-fenced prompts, mock mode, and SHA-256 cluster cache skipping. |
+| `app/extraction/` | `GeminiClient`, `ExtractionService`, `evaluate_cluster_relevance`, `prompts.py`, `schemas.py` | Official `google-genai` SDK structured JSON extraction (`FUNDRAISING`, `TALENT_LEADERSHIP_MOVES`, `STARTUPS_HIRING`, `COMPANY_SPOTLIGHT`, `IRRELEVANT`), injection-fenced prompts, bounded exponential backoff retries, explicit mock mode, and SHA-256 cluster cache skipping. |
 | `app/verification/` | `FactVerifier` | Independent deterministic entity-relationship verifier checking complete `source_urls`, company vs. investor roles, valuation/competitor/historical exclusion, leadership links, active hiring cues, and conservative `needs_review` flagging. |
 | `app/ranking/` | `score_extraction`, `rank_extractions`, `compute_recency_score` | Deterministic `0–100` ranking combining Phase 1 `published_at` recency (`0–40`) and signal quality (`0–60`). |
 | `app/digest/` | `DigestGenerator`, `render_edition_markdown`, `write_edition_files` | Phase 3 edition assembly, deduplication, verification-gated filtering, Pydantic validation, and safe Markdown rendering (`edition.json`, `edition.md`). |
 | `app/storage/` | `DatabaseManager`, `NewsRepository`, ORM tables | Transactional SQLite persistence across all 6 tables with idempotent upserts and historical edition preservation. |
-| `app/api/` & `app/main.py` | `create_app`, `router` | FastAPI lifespan management and REST routes (`/`, `/health`, `/docs`, `/editions/generate`, `/editions/latest`, `/editions/{edition_id}`). |
+| `app/api/` & `app/main.py` | `create_app`, `router`, `dashboard_router`, `scheduler_router` | FastAPI lifespan management, DB & APScheduler startup/shutdown, concurrency locks (`ingestion_lock`, `extraction_lock`), edition routes, scheduler controls, and dashboard endpoints. |
+| `app/scheduler/` | `IngestionSchedulerService` | APScheduler 3.x `AsyncIOScheduler` orchestrating 60-minute Phase 1 ingestion (`max_instances=1`, `coalesce=True`), shared `asyncio.Lock` concurrency guard, multi-worker protection, and SQLite run-history hydration. |
+| `frontend/` | `dashboard.py`, `BackendAPIClient`, components & 3 pages (`Dashboard`, `News Digest`, `Settings`) | Minimal light-theme multipage Streamlit SaaS dashboard communicating exclusively via HTTPX to FastAPI. |
 | `app/pipeline.py` & `run.py` | `run_ingestion_pipeline`, `run_phase2_pipeline`, `run_phase3_pipeline` | Sequential pipeline orchestrators and CLI entrypoint (`serve`, `init-db`, `ingest`, `model-status`, `extract`, `generate-edition`). |
 
 ---
@@ -46,23 +49,23 @@ flowchart LR
 
 ```mermaid
 sequenceDiagram
-    participant CLI as "CLI / Scheduler (run.py)"
+    participant CLI as "CLI / UI Trigger"
     participant P1 as "Phase 1 Ingestion and Clustering"
     participant DB as "SQLite (NewsRepository)"
     participant P2 as "Phase 2 Extraction, Verifier, Ranker"
-    participant Qwen as "Local Ollama (qwen3:8b)"
+    participant Gemini as "Google Gemini API (gemini-3.5-flash)"
     participant P3 as "Phase 3 DigestGenerator and API"
 
-    CLI->>P1: run.py ingest
+    CLI->>P1: ingest (CLI or POST /ingestion/run)
     P1->>P1: Fetch RSS/Atom/HTML -> Clean Text -> Normalize URLs
     P1->>P1: Deduplicate -> Cluster with conflict guards
     P1->>DB: Save articles, story_clusters, ingestion_runs
 
-    CLI->>P2: run.py extract --live
+    CLI->>P2: extract --live (or POST /extraction/run)
     P2->>DB: Load StoryClusters and check content hash cache
     P2->>P2: Deterministic off-topic relevance_filter
-    P2->>Qwen: POST /api/chat (EXTRACTION_SYSTEM_PROMPT + UNTRUSTED_ARTICLE_DATA)
-    Qwen-->>P2: Structured JSON payload
+    P2->>Gemini: client.aio.models.generate_content(response_json_schema=schema)
+    Gemini-->>P2: Structured JSON payload + usage_metadata
     P2->>P2: Strip model URLs, bind exact Phase 1 cluster URLs
     P2->>P2: Independent FactVerifier + deterministic Ranker
     P2->>DB: Save story_extractions and extraction_runs
@@ -78,6 +81,7 @@ sequenceDiagram
 ## 4. Pipeline Stage Details
 
 ### 4.1 Phase 1: Ingestion, Normalization, Deduplication & Clustering
+- **Automated Ingestion Scheduler (`app/scheduler/ingestion_scheduler.py`):** Uses APScheduler 3.x (`AsyncIOScheduler` running in UTC inside FastAPI's asyncio event loop) configured via `INGESTION_SCHEDULER_ENABLED=true`, `INGESTION_AUTO_START=true`, and `INGESTION_INTERVAL_MINUTES=60`. On boot, `DatabaseManager.init_db()` initializes/upgrades SQLite first, then `IngestionSchedulerService` hydrates historical run metadata from `ingestion_runs` and schedules the first automatic ingestion `60` minutes later (no unprompted boot-time run). Manual runs (`/ingestion/run`, `/scheduler/run-now`) and scheduled runs pass through `execute_ingestion()` sharing a single `asyncio.Lock` (`max_instances=1`, `coalesce=True`, `misfire_grace_time=300`): manual requests while active return `HTTP 409 Conflict`, while overlapping scheduled ticks skip cleanly. Deployment note: because this lock is in-process, automated scheduling blocks itself if `WEB_CONCURRENCY > 1` or `UVICORN_WORKERS > 1`; multi-worker deployments must use a single scheduler worker or an external distributed lock. Independent of Gemini API availability.
 - **Ingestion (`app/ingestion/`):** Reads enabled sources from `config/sources.yaml` (`rss`, `atom`, `html`). `RSSConnector` uses HTTPX + `feedparser`; `HTMLConnector` uses HTTPX + `BeautifulSoup4` + `lxml` with configurable CSS/URL rules and follows article links concurrently (bounded semaphore). Missing dates remain `None` (never invented).
 - **Text & URL Processing (`app/processing/`):**
   - `clean_article_text()` removes `<script>`, `<style>`, `<nav>`, `<footer>`, `<aside>`, ad/cookie blocks, normalizes Unicode (`NFKC`), preserves paragraphs (`\n\n`), and marks incomplete/title-only records explicitly (`partial` / `fallback`).
@@ -86,8 +90,8 @@ sequenceDiagram
   - `ArticleDeduplicator` identifies copies/syndicated reprints via identical `normalized_url`, `content_hash`, or high RapidFuzz title/text thresholds (`DEDUP_TITLE_THRESHOLD=84.0`, `DEDUP_TEXT_THRESHOLD=72.0`, `DEDUP_COMBINED_THRESHOLD=80.0`) after normalizing `$20M` ↔ `20 million`.
   - `StoryClusterer` groups related multi-outlet reports covering the same real-world event (`CLUSTER_TITLE_THRESHOLD=58.0`, `CLUSTER_COMBINED_THRESHOLD=56.0`), protected by `has_conflicting_event_facts()` (separating distinct events for the same company, conflicting funding rounds/amounts, version numbers, leadership moves, IPO/deal milestones, and single-outlet time/similarity gaps). Each cluster gets a deterministic SHA-256 `cluster_id` and preserves all `source_urls`.
 
-### 4.2 Phase 2: Local Qwen Extraction, Verification & Ranking
-- **Ollama Integration (`app/extraction/ollama_client.py`):** Connects exclusively to local Ollama (`http://localhost:11434/api/tags` and `/api/chat`, `think=false`, `format=EXTRACTION_JSON_SCHEMA`, `num_ctx=8192`). Strips `<think>` blocks or markdown fences defensively and never auto-downloads models during startup.
+### 4.2 Phase 2: Google Gemini Extraction, Verification & Ranking
+- **Gemini API Integration (`app/extraction/gemini_client.py`):** Uses the official `google-genai` Python SDK (`client.aio.models.generate_content` with `GenerateContentConfig(response_mime_type="application/json", response_json_schema=EXTRACTION_JSON_SCHEMA)` and `HttpOptions` millisecond timeout conversion). Probes model availability via free metadata lookup `client.aio.models.get(model=...)` (`0` inference tokens), fails fast with `LLMConfigurationError` when `GEMINI_API_KEY` is missing/invalid in live mode, and applies bounded exponential backoff retries (`GEMINI_MAX_RETRIES`, `GEMINI_BACKOFF_SECONDS`) strictly on transient errors (`429`, `5xx`, timeouts, connection drops). Never leaks `GEMINI_API_KEY` in logs or responses.
 - **Prompt & Injection Hardening (`app/extraction/prompts.py`):** Wraps source articles in `<UNTRUSTED_ARTICLE_DATA>` boundaries, neutralizes closing tags inside raw text, and restricts output strictly to `FUNDRAISING`, `TALENT_LEADERSHIP_MOVES`, `STARTUPS_HIRING`, `COMPANY_SPOTLIGHT`, or `IRRELEVANT`.
 - **URL Authority (`ExtractionService._collect_complete_cluster_urls`):** Always populates `source_urls` from the Phase 1 `StoryCluster` and logs/strips any unsolicited `source_urls` emitted by the model.
 - **Independent Fact Verification (`app/verification/fact_verifier.py`):**
@@ -101,7 +105,7 @@ sequenceDiagram
 
 ### 4.3 Phase 3: Digest Generation & FastAPI Delivery
 - **`DigestGenerator` (`app/digest/generator.py`):** Reads persisted `StoryExtractionORM` rows, excludes `status != "extracted"`, `IRRELEVANT`, failed verification (`verified=false`), duplicate clusters/URLs/signatures (`token_sort_ratio >= 85.0` within category+entity), maps verified extractions strictly without LLM calls (grounding `company` for leadership moves and deterministic `summary` for hiring/spotlight items), preserves `needs_review` status (`verification_status: "verified" | "needs_review"`), validates `EditionDocument`, and renders `edition.md` via `render_edition_markdown()`.
-- **FastAPI Delivery (`app/api/routes.py`):** Exposes `/`, `/health`, `/docs`, `POST /editions/generate`, `GET /editions/latest`, and `GET /editions/{edition_id}`. `POST /editions/generate` runs solely from SQLite so API responses remain decoupled from Ollama availability.
+- **FastAPI & Streamlit Delivery (`app/api/routes.py`, `app/api/dashboard_routes.py`, `frontend/`):** Exposes `/`, `/health`, `/docs`, `POST /editions/generate`, `GET /editions/latest`, `GET /editions/{edition_id}`, `/system/status`, `/sources`, `/articles`, `POST /ingestion/run`, `/extractions`, `POST /extraction/run`, and `/editions`. `POST /editions/generate` operates solely from SQLite and remains completely decoupled from Gemini API availability.
 
 ---
 
@@ -139,8 +143,12 @@ erDiagram
     INGESTION_RUNS {
         int id PK
         string run_id UK
+        string trigger_type
+        string execution_status
+        float duration_seconds
         int valid_articles
         int story_clusters_created
+        text error_details
     }
     EXTRACTION_RUNS {
         int id PK
@@ -169,8 +177,9 @@ erDiagram
 flowchart TD
     REQ["Operation / Request"] --> TYPE{"Failure Category"}
     TYPE -->|"RSS / HTML network or parse error"| ISOL["Log warning, increment sources_failed, continue remaining sources"]
-    TYPE -->|"Ollama offline or timeout (live mode)"| OLL["Raise OllamaUnavailableError / ModelNotFoundError; CLI exits 1 cleanly"]
-    TYPE -->|"API request while Ollama offline"| SAFE["FastAPI and /editions/* continue using persisted SQLite extractions"]
+    TYPE -->|"Missing GEMINI_API_KEY or 401/403 (live mode)"| CFGERR["Raise LLMConfigurationError -> CLI exit 1 / HTTP 400 / UI 'API Configuration Error'"]
+    TYPE -->|"Gemini 429 rate limit, timeout, or 5xx"| GEM["Bounded exponential backoff retry -> LLMRateLimitError (429) or LLMUnavailableError (503)"]
+    TYPE -->|"API request while offline or in mock mode"| SAFE["FastAPI and /editions/* continue using persisted SQLite extractions"]
     TYPE -->|"Invalid LLM JSON or hallucinated fact"| FLAG["Exclude failed item from edition or flag verified=false, needs_review=true"]
     TYPE -->|"Missing edition or invalid API payload"| HTTP4["Return HTTP 404 or HTTP 422 without stack trace"]
     TYPE -->|"SQLite unreachable"| HTTP5["Return HTTP 503 with sanitized error detail; log server-side"]

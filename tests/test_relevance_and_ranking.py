@@ -90,7 +90,7 @@ def test_ranking_is_deterministic_favors_recency_and_signal_and_handles_missing_
         source_urls=c_new_fund.source_urls,
         confidence=0.92,
         needs_review=False,
-        extraction_model="qwen3:8b",
+        extraction_model="gemini-3.5-flash",
         published_at=c_new_fund.latest_published_at,
         verification=VerificationResult(verified=True, needs_review=False),
     )
@@ -108,7 +108,7 @@ def test_ranking_is_deterministic_favors_recency_and_signal_and_handles_missing_
         source_urls=c_missing_date.source_urls,
         confidence=0.88,
         needs_review=False,
-        extraction_model="qwen3:8b",
+        extraction_model="gemini-3.5-flash",
         published_at=None,
         verification=VerificationResult(verified=True, needs_review=False),
     )
