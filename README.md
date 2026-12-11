@@ -369,13 +369,6 @@ python -m pytest tests/ -v
 
 ---
 
-## 18. Submission & Interview Guides
-
-- Live Demo Walkthrough: [submission/DEMO_SCRIPT.md](submission/DEMO_SCRIPT.md)
-- Technical Interview Q&A: [submission/TECHNICAL_INTERVIEW_PREP.md](submission/TECHNICAL_INTERVIEW_PREP.md)
-
----
-
-## 19. Author & Project Credits
+## 18. Author & Project Credits
 
 Implemented as a complete end-to-end engineering submission for the **AI Engineer Intern — 3-Day Trial Task** assessment using Python, FastAPI, Pydantic, SQLite/SQLAlchemy, HTTPX, BeautifulSoup4, Feedparser, RapidFuzz, Google Gemini API (`google-genai` / `gemini-3.5-flash`), APScheduler, Streamlit, and Pytest.
