@@ -369,6 +369,8 @@ python -m pytest tests/ -v
 
 ---
 
+
+
 ## 18. Author & Project Credits
 
 Implemented as a complete end-to-end engineering submission for the **AI Engineer Intern — 3-Day Trial Task** assessment using Python, FastAPI, Pydantic, SQLite/SQLAlchemy, HTTPX, BeautifulSoup4, Feedparser, RapidFuzz, Google Gemini API (`google-genai` / `gemini-3.5-flash`), APScheduler, Streamlit, and Pytest.
